@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Il mio percorso</title>
+<link rel="preload" href="titoli.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
 <meta name="robots" content="noindex">
@@ -12,16 +13,18 @@
 <link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:Figtree;src:url(font.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:dark;--bg:#101827;--card:#1b2638;--fill:#2b3b58;--line:#34445f;--ink:#eef2f8;--dim:#a9b6ca;--gold:#f4c26b;--tedesco:#7cc4f5;--dfa:#c3a6f7;--digitale:#69d2b3;--palestra:#f59a85;--lavoro:#f4c26b;--altro:#a9b6ca}
+@font-face{font-family:Outfit;src:url(titoli.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--sup:linear-gradient(165deg,#202d43,#192437);--fatto:#5fd6a4;--bg:#101827;--card:#1b2638;--fill:#2b3b58;--line:#34445f;--ink:#eef2f8;--dim:#a9b6ca;--gold:#f4c26b;--tedesco:#7cc4f5;--dfa:#c3a6f7;--digitale:#69d2b3;--palestra:#f59a85;--lavoro:#f4c26b;--altro:#a9b6ca}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
 body{color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;padding-bottom:76px;overflow-wrap:anywhere}
 main,.top{max-width:640px;margin:auto;padding:0 14px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:6px;min-height:54px}
-h1{font-size:22px;line-height:1.15;font-weight:600;margin:0}h2{font-size:16px;font-weight:600;margin:20px 0 8px}h3{font-size:16px;font-weight:600;margin:0}p{margin:6px 0}
+h1,h2,h3,.big{font-family:Outfit,Figtree,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}h1{font-size:24px;line-height:1.15;margin:0}h2{font-size:18px;margin:22px 0 8px}h3{font-size:19px;line-height:1.25;margin:0}p{margin:6px 0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn,.card,.nav a,.sg a,.chk span{transition:background-color .15s,border-color .15s,color .15s}.btn:active,a.card:active,button.card:active{filter:brightness(1.15)}
 .btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:500}
 .btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
 .btn.bad{color:#ffaba0;border-color:#7a4540}
@@ -29,16 +32,36 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 .ico{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;flex:none}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
 .dim{color:var(--dim)}.sm{font-size:14px}.xs{font-size:13px}
-.card{background:var(--card);border-radius:14px;padding:12px 14px;display:block;width:100%}
+.card{background:var(--sup);box-shadow:inset 0 1px 0 #ffffff0d;border-radius:16px;padding:12px 14px;display:block;width:100%}
 .stack>*+*{margin-top:8px}
 .demo{position:sticky;top:0;z-index:5;background:var(--gold);color:#1a1405;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 14px;font-size:14px}.demo .btn{border-color:#1a1405;padding:4px 10px;min-height:38px;margin:4px 0;flex:none}
 .warn{background:#4a2a28;color:#ffd9d3;padding:10px 14px;font-size:14px}
 .nav{position:fixed;inset:auto 0 0;background:#0c1320;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:4;padding-bottom:env(safe-area-inset-bottom)}
 .nav a{flex:1;max-width:120px;min-height:58px;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--dim);text-decoration:none;font-size:12.5px}
 .nav a[aria-current]{color:var(--gold);font-weight:600}
-.road{padding:10px 12px 8px}.road svg.r{display:block;width:100%;height:auto;max-height:130px}
+.road{padding:0;overflow:hidden}.road svg.r{display:block;width:100%;height:auto}.road .tx{padding:8px 14px 10px}.av{border-top:1px solid var(--line);margin:0 14px}.av summary{min-height:42px;justify-content:space-between;color:var(--ink);font-size:14px;list-style:none}.av summary::after{content:"";width:7px;height:7px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 10px;flex:none}.av[open] summary::after{transform:rotate(225deg);margin-top:4px}.av summary span:first-child{flex:1}.avr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:14px;padding:6px 0}.avr:last-child{padding-bottom:12px}
+.ia{width:32px;height:32px;border-radius:10px;display:inline-grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 17%,transparent)}.ia svg.i{width:19px;height:19px;vertical-align:0}
+.sw{margin-top:14px;padding:10px 12px 6px}.wk{display:block;border-top:1px solid #34445f99;padding:3px 0}.wk:first-of-type{border-top:0}.ws{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:46px;padding:4px 0;line-height:1.3}.ws .em{font-size:21px;margin:0;text-align:center}.ws .big{font-size:20px}.mese{margin-top:12px;background:#101827}.ws b{font-weight:600;font-size:15px}.ws .pt{margin:0;max-width:104px;gap:3px;justify-content:flex-end}.ws .pt i{width:8px}
+.tps{display:grid;gap:6px;margin:2px 0 8px 38px}.tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px;padding:4px 10px;border:1px solid #f4c26b66;border-radius:10px;font-size:14px;line-height:1.25;color:var(--ink);text-decoration:none}.tp svg{width:15px;height:15px;color:var(--gold)}
+.wr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:54px;padding:5px 0}.wr .chk{margin:0}.wr>button:not(.chk){line-height:1.3;min-height:44px}
+.em{display:inline-block;font-size:17px;line-height:1;margin-right:7px;vertical-align:-1px}.ia.ie{font-size:17px;line-height:1}
+.hd2{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.pt{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;min-height:8px;align-items:center}.pt i{width:14px;height:6px;border-radius:3px;background:#3a4b68}.pt i.y{background:var(--c)}
+.bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;margin-top:8px;height:20px}.bar i{border-radius:2px;background:#3a4b68;height:3px}.bar i.y{background:var(--c)}
+.bar.gr{height:100px;gap:8px;font-size:12px;text-align:center;color:var(--dim)}.bar.gr div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%}.bar.gr i{border-radius:4px}
+.sg{display:grid;grid-template-columns:1fr 1fr;background:#0c1320;border-radius:12px;padding:4px;margin-bottom:10px}.sg a{min-height:40px;display:grid;place-items:center;border-radius:9px;color:var(--dim);text-decoration:none;font-weight:500}.sg a[aria-current]{background:var(--fill);color:var(--ink);font-weight:600}
+.leg .em{font-size:15px;margin-right:5px}.leg{display:flex;flex-wrap:wrap;gap:4px 13px;font-size:13px;color:var(--dim);margin:0 0 10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.yr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 11px}.yr button{display:flex;flex-direction:column;justify-content:flex-start;border-radius:6px}.yr b{font:600 14px/1.3 Outfit,sans-serif;margin-bottom:4px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.cal i{aspect-ratio:1;border-radius:3px;background:#1f2b44}.cal i.no{background:none}.cal .tu{background:#465876!important}.cal .ob{background:var(--fatto)!important}.cal i.ogg{outline:1.5px solid #eef2f8;outline-offset:0}
+@media(min-width:560px){.yr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cal.xl button{background:#1f2b44;color:#dbe4f2;font-variant-numeric:tabular-nums;text-align:center}.cal.xl .ob{color:#0c1f17;font-weight:600}.cal.xl .ogg{outline:2px solid var(--gold);outline-offset:-1px}.cal.xl>span{font-size:12px;color:var(--dim)}
+.cal.xl{gap:4px;margin-top:12px}.cal.xl button{min-height:46px;font-size:15px;line-height:1.15;border-radius:10px;padding:3px 0}.cal.xl small{display:block;font-size:11px;font-weight:500;overflow:hidden;white-space:nowrap}.cal.xl .sel{box-shadow:0 0 0 2px #eef2f8}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}.chip svg.i{width:13px;height:13px;vertical-align:0}
+.chip.val{border:1px dashed #7f8fa9;color:#c5d0e0}.chip.att{background:#2b3b58;color:#d5e2f7}.chip.pro{background:#f4c26b24;color:var(--gold)}.chip.ok{background:var(--gold);color:#1a1405;font-weight:600}.chip.chi{background:#0c1320;color:var(--dim)}
+.card.val{border:1px dashed #50617f;background:none;box-shadow:none}
 .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.areas .card{padding:10px 12px;text-decoration:none;color:inherit;line-height:1.3}
+.areas .ia{width:28px;height:28px;border-radius:8px}.areas .ia svg.i{width:16px;height:16px}.areas .card .big{margin-top:3px;line-height:1.2}.areas .tit~.xs{-webkit-line-clamp:1}.areas .tit{font-weight:600;font-size:15px;line-height:1.25;margin-top:6px}.areas .cl2,.areas .xs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.areas a.card{display:flex;flex-direction:column}.areas .bar,.areas .pt{margin-top:auto;padding-top:6px}.areas .bar{height:24px}
+.areas .card{padding:9px 11px;text-decoration:none;color:inherit;line-height:1.3}
 .big{font-size:18px;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
 .a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;border-radius:12px;padding:8px 12px;min-height:52px;width:100%}
@@ -50,11 +73,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .a.off .n{color:var(--dim);text-decoration:line-through}
 .st{font-size:13px}.st.fatta{color:#7fdcae}.st.saltata,.st.spostata{color:var(--dim)}
 .chk{width:44px;height:44px;margin:-6px -8px -6px 0;display:grid;place-items:center}.chk span{width:26px;height:26px;border:2px solid #60718f;border-radius:50%;display:grid;place-items:center}.chk .y{background:#7fdcae;border-color:#7fdcae;color:#0c1f17}
+.lk svg.i{width:13px;height:13px;vertical-align:-1px}
 .day{border-top:1px solid var(--line);padding:10px 0}.day .hd{display:flex;justify-content:space-between;align-items:center;min-height:44px;width:100%;font-weight:600}
 .day.now .hd{color:var(--gold)}
 .ln{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:14px;padding:5px 0;width:100%;min-height:32px;align-items:center}
-.way{position:relative;padding:0;margin:0;list-style:none}.way svg.w{position:absolute;left:0;top:0;width:100px}
-.way li{height:116px;padding-left:108px;display:flex;align-items:center;position:relative}
+.way{position:relative;padding:0;margin:0;list-style:none}.way svg.w{position:absolute;left:0;top:0;width:100px;overflow:visible}
+.way li{height:122px;padding-left:112px;display:flex;align-items:center;position:relative}
 .way .g{width:100%;padding:8px 0}.way .cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.25}
 dialog{border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);width:100%;max-width:560px;margin:auto auto 0;padding:18px 16px 22px;max-height:90dvh;overflow:auto}
 dialog::backdrop{background:#060a12b3}
@@ -70,6 +94,11 @@ dialog .row{margin-top:14px}
 pre{white-space:pre-wrap;background:#101827;border-radius:10px;padding:10px;font-size:13px;margin:8px 0}
 details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}main.go{animation:in .22s ease-out}
+@keyframes pop{0%{transform:scale(.55)}60%{transform:scale(1.15)}to{transform:scale(1)}}.pop span{animation:pop .32s ease-out}
+@keyframes lum{from{background-color:#7fdcae33}to{background-color:#7fdcae00}}.a.lum{animation:lum .9s ease-out}
+@keyframes onda{from{r:12px;opacity:.9}to{r:34px;opacity:0}}.onda{opacity:0;animation:onda 1s .75s ease-out 2}
+@keyframes qui{50%{opacity:.25}}.qui{animation:qui 3.2s ease-in-out infinite}
+@keyframes acc{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}.acc{transform-box:fill-box;transform-origin:center;animation:acc .4s .7s ease-out backwards}
 @keyframes draw{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}.draw{stroke-dasharray:var(--l);animation:draw 1.1s ease-out}
 dialog[open]{animation:in .18s ease-out}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -101,16 +130,24 @@ const shortD=s=>cap(fmt(s,{weekday:"short",day:"numeric",month:"short"}));
 const fullD=s=>fmt(s,{day:"numeric",month:"long",year:"numeric"});
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const whenT=w=>!w?"data da scegliere":w.length===4?w:MESI[+w.slice(5)-1]+" "+w.slice(0,4);
-const whenS=w=>!w?"–":w.length===4?w:MESI[+w.slice(5)-1].slice(0,3)+" "+w.slice(2,4);
+const whenS=w=>!w?"–":w.length===4?w:MESI[+w.slice(5)-1].slice(0,3)+" "+w.slice(0,4);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(h+" h"+(r?" "+r+" min":"")):r+" min"};
 const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(toD(s))===s;
 const isTime=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 const isWhen=s=>/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(s);
-const P={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',oggi:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',sett:'<path d="M4 6h16M4 12h16M4 18h16"/>',road:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 000-7H8a3.5 3.5 0 010-7h8"/>',altro:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',ok:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.500 11V8a3.500 3.500 0 017 0v3"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+const P={libro:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/>',a_tedesco:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/>',a_dfa:'<path d="M2.500 9.500L12 5l9.500 4.500L12 14z"/><path d="M6.500 11.500V16c2.500 2.300 8.500 2.300 11 0v-4.500M21.500 9.500V15"/>',a_digitale:'<path d="M4 4v16h16"/><path d="M8.500 16v-4M13 16V8M17.500 16v-6"/>',a_palestra:'<path d="M3 10v4M6.500 7v10M17.500 7v10M21 10v4M6.500 12h11"/>',a_lavoro:'<rect x="3.500" y="8" width="17" height="11.500" rx="2"/><path d="M9 8V5.500h6V8M3.500 13h17"/>',a_altro:'<path d="M6 21V4M6 5h11l-2.500 4L17 13H6"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',oggi:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',sett:'<path d="M4 6h16M4 12h16M4 18h16"/>',road:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 000-7H8a3.5 3.5 0 010-7h8"/>',altro:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',ok:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.500 11V8a3.500 3.500 0 017 0v3"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const AREE={tedesco:"Tedesco",dfa:"DFA",digitale:"Digitale",palestra:"Palestra",lavoro:"Nuovo lavoro",altro:"Altro"};
 const SCHEDE=["tedesco","dfa","digitale","palestra"];
+const EM={lavoro:"🏥",dfa:"👨🏼‍🎓",tedesco:"🇩🇪",digitale:"🖥️",palestra:"🏋🏼‍♂️"};
+const em=k=>EM[k]?`<span class="em" aria-hidden="true">${EM[k]}</span>`:"";
+const cat=a=>a.kind==="turno"?(libero(a)?"":"lavoro"):SCHEDE.includes(a.area)?a.area:"";
+const NC={lavoro:"Lavoro",tedesco:"Tedesco",dfa:"DFA",digitale:"Digitale",palestra:"Palestra"};
+/* il nome della categoria accompagna sempre il simbolo, salvo quando e' gia' nel titolo */
+const nomeC=a=>{const c=cat(a);return c&&!norm(a.title).includes(norm(NC[c]))?NC[c]:""};
+const ie=a=>`<span class="ia ie" style="--c:var(--${a})" aria-hidden="true">${EM[a]}</span>`;
+const ia=a=>`<span class="ia" style="--c:var(--${a})">${ic("a_"+a)}</span>`;
 const dot=a=>`<span class="dot" style="--c:var(--${AREE[a]?a:"altro"})"></span>`;
 function areaDa(t){t=norm(t);if(/palestra|allenament|fitness/.test(t))return"palestra";if(/tedesco|deutsch/.test(t))return"tedesco";if(/\bdfa\b/.test(t))return"dfa";if(/digital|power ?bi/.test(t))return"digitale";return"altro"}
 
@@ -183,39 +220,103 @@ function strada(){
   const r=g.filter(x=>x.status==="attivo").sort((a,b)=>bloccato(a)-bloccato(b)||k(a).localeCompare(k(b)));
   return{tutti:[...f,...r],fatti:f.length,prossimo:r.find(x=>!bloccato(x)),proposte:S().goals.filter(x=>x.status==="proposta")};
 }
-let appenaConf=false;
+let appenaConf=null,appenaF=null;
 function curva(pt,vert){let d=`M${pt[0][0]} ${pt[0][1]}`;for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[x,y]=pt[i];d+=vert?`C${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y}`:`C${(a+x)/2} ${b} ${(a+x)/2} ${y} ${x} ${y}`}return d}
-function tappaSvg(g,x,y,pros,r=9){
-  if(g.status==="raggiunto")return`<circle cx="${x}" cy="${y}" r="${r}" fill="#f4c26b"/><path d="M${x-4} ${y}l3 3.500 5.500-6.500" fill="none" stroke="#101827" stroke-width="2.200" stroke-linecap="round"/>`;
-  if(bloccato(g))return`<circle cx="${x}" cy="${y}" r="${r}" fill="#101827" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="3 3"/><rect x="${x-3.5}" y="${y-1}" width="7" height="5" rx="1" fill="#a9b6ca"/><path d="M${x-2} ${y-1}v-1.500a2 2 0 014 0v1.500" fill="none" stroke="#a9b6ca" stroke-width="1.200"/>`;
-  return`<circle cx="${x}" cy="${y}" r="${r}" fill="#101827" stroke="${pros?"#f4c26b":"#7f8fa9"}" stroke-width="${pros?3:2}"/>`;
+function tappaSvg(g,x,y,pros,r=12,id="m"){
+  const f=g.status==="raggiunto",b=bloccato(g),k=r*1.3/24,nuovo=appenaConf===g.id,col=f?"#1a1405":pros?"#f4c26b":b?"#8c9ab2":"#c5d0e0";
+  const i=`<g transform="translate(${x-12*k} ${y-12*k}) scale(${k})" fill="none" stroke="${col}" stroke-width="${(1.5/k).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${b?P.lock:P["a_"+g.area]}</g>`;
+  return(nuovo?`<circle class="onda" cx="${x}" cy="${y}" r="12" fill="none" stroke="#f4c26b" stroke-width="2"/>`:"")+(pros?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="#f4c26b" opacity=".16"/>`:"")+`<g class="${nuovo?"acc":""}"><ellipse cx="${x}" cy="${y+r*.35}" rx="${r+1}" ry="${r}" fill="#060a12" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f?`url(#${id}o)`:"#17223a"}" stroke="${f?"#ffe2a8":pros?"#f4c26b":b?"#5d6d89":"#8fa1bf"}" stroke-width="${pros?2.500:1.500}" ${b?'stroke-dasharray="3 3"':""}/>${i}</g>`;
+}
+const oro=id=>`<linearGradient id="${id}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd894"/><stop offset="1" stop-color="#e3a53f"/></linearGradient>`;
+/* strada in prospettiva: larga in primo piano, stretta verso l'orizzonte */
+function nastro(pt,w0,w1,dx=0){
+  const su=[],giu=[],x0=pt[0][0],X=340-x0;
+  for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[x,y]=pt[i],m=(a+x)/2;
+    for(let k=i>1?1:0;k<=14;k++){const t=k/14,u=1-t,px=u*u*u*a+3*u*u*t*m+3*u*t*t*m+t*t*t*x,py=u*u*u*b+3*u*u*t*b+3*u*t*t*y+t*t*t*y,gx=3*u*u*(m-a)+3*t*t*(x-m),gy=6*u*t*(y-b),L=Math.hypot(gx,gy)||1,w=(w0+(w1-w0)*(px-x0)/X)/2+dx;
+      su.push((px-gy/L*w).toFixed(1)+" "+(py+gx/L*w).toFixed(1));giu.unshift((px+gy/L*w).toFixed(1)+" "+(py-gx/L*w).toFixed(1))}}
+  return"M"+su.join("L")+"L"+giu.join("L")+"Z";
+}
+/* in Home: ultima tappa confermata e tre successive; il resto raccolto per anno */
+function trattiHome(s){
+  const l=s.tutti.slice(Math.max(0,s.fatti-1)),m=l.length<=6?6:4,g=[];
+  for(const x of l.slice(m)){const a=x.when?x.when.slice(0,4):"poi",c=bloccato(x),u=g.at(-1);if(u&&u.anno===a&&u.chiuso===c)u.n++;else g.push({anno:a,chiuso:c,n:1})}
+  while(g.length>4){const u=g.pop(),q=g.at(-1);q.n+=u.n;q.chiuso=q.chiuso&&u.chiuso;if(!q.anno.endsWith("+"))q.anno+="+"}
+  return{vicine:l.slice(0,m),gruppi:g,resto:l.slice(m)};
+}
+const gruppoSvg=(g,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#17223a" stroke="#7486a5" stroke-width="1.500" stroke-dasharray="3 3"/>${g.chiuso?`<g transform="translate(${x-7.500} ${y-7.500}) scale(.625)" fill="none" stroke="#a9b6ca" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${P.lock}</g>`:`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="#dbe4f2">${g.n}</text>`}`;
+let avanti=false;
+function piuAvanti(){
+  const{resto}=trattiHome(strada());if(!resto.length)return"";
+  const u=resto.at(-1),n=resto.length;
+  return`<details class="av" ${avanti?"open":""}><summary data-a="avanti"><span>Più avanti${u.when?", fino al "+u.when.slice(0,4):""}</span><span class="dim">${n} ${n===1?"tappa":"tappe"}</span></summary>${resto.map(g=>`<div class="avr"><span class="dim">${g.when?whenS(g.when):"senza data"}</span><span${bloccato(g)?' class="dim"':""}>${esc(g.title)}${bloccato(g)?`<br><span class="xs">${ic("lock")} Chiusa fino a ${whenT(daQuando(g))}</span>`:""}</span></div>`).join("")}</details>`;
 }
 function stradaMini(){
-  const s=strada();
-  if(!s.tutti.length)return`<svg class="r" viewBox="0 0 360 60" aria-hidden="true"><path d="${curva([[14,42],[120,18],[230,42],[346,18]])}" fill="none" stroke="#2c3a52" stroke-width="14" stroke-linecap="round"/><path d="${curva([[14,42],[120,18],[230,42],[346,18]])}" fill="none" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="6 7"/></svg>`;
-  const da=Math.max(0,Math.min(s.fatti-2,s.tutti.length-7)),v=s.tutti.slice(da,da+7),n=v.length;
-  const pt=[[12,46],...v.map((_,i)=>[n===1?300:52+i*(284/(n-1)),i%2?56:28])];
-  const f=Math.max(0,s.fatti-da),L=len(pt.slice(0,f+1));
-  return`<svg class="r" viewBox="0 0 360 84" role="img" aria-label="Strada: ${s.fatti} risultati confermati${s.prossimo?", prossima tappa "+esc(s.prossimo.title):""}">
-  <path d="${curva(pt)}" fill="none" stroke="#2c3a52" stroke-width="14" stroke-linecap="round"/><path d="${curva(pt)}" fill="none" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="6 7"/>
-  ${f?`<path class="${appenaConf?"draw":""}" style="--l:${L}" d="${curva(pt.slice(0,f+1))}" fill="none" stroke="#f4c26b" stroke-width="5" stroke-linecap="round"/>`:""}
-  ${v.map((g,i)=>{const[x,y]=pt[i+1];return tappaSvg(g,x,y,g===s.prossimo)+`<text x="${x}" y="${i%2?y+24:y-15}" text-anchor="middle" font-size="12" fill="${g===s.prossimo?"#f4c26b":"#a9b6ca"}">${esc(g.status==="raggiunto"?"fatto":whenS(g.when))}</text>`}).join("")}</svg>`;
+  const s=strada(),{vicine,gruppi}=trattiHome(s),v=[...vicine,...gruppi],n=v.length,f=Math.min(s.fatti,1);
+  const P0=[24,99],pt=[P0,...v.map((_,i)=>{const t=(i+1)/n;return[P0[0]+t*(n<3?250:304),100-54*t+(i%2?1:-1)*(15-7*t)]})];
+  const st=n?[[-16,108],...pt,[352,pt.at(-1)[1]-3]]:[[-16,108],[120,72],[220,78],[346,44]],[qx,qy]=pt[f],fat=[[-16,108],...pt.slice(0,f+1)],L=len(fat);
+  return`<svg class="r" viewBox="0 0 360 132" role="img" aria-label="Strada: ${s.fatti} ${s.fatti===1?"risultato confermato":"risultati confermati"}${s.prossimo?", prossima tappa "+esc(s.prossimo.title):""}">
+  <defs>${oro("m")}<linearGradient id="mc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b4a"/><stop offset="1" stop-color="#1a2539"/></linearGradient><linearGradient id="ms" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c618a"/><stop offset="1" stop-color="#33456a"/></linearGradient><linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9992f"/><stop offset="1" stop-color="#ffd488"/></linearGradient><radialGradient id="ml" cx=".93" cy=".3" r=".6"><stop offset="0" stop-color="#f4c26b" stop-opacity=".34"/><stop offset="1" stop-color="#f4c26b" stop-opacity="0"/></radialGradient>${f?`<mask id="mm"><path class="${appenaConf?"draw":""}" style="--l:${L}" d="${curva(fat)}" fill="none" stroke="#fff" stroke-width="44"/></mask>`:""}</defs>
+  <rect width="360" height="132" fill="url(#mc)"/><rect width="360" height="132" fill="url(#ml)"/>
+  <g fill="#dfe8f7">${[[30,16,.5],[78,30,.35],[118,12,.5],[171,24,.35],[214,10,.45],[262,20,.3]].map(([x,y,o])=>`<circle cx="${x}" cy="${y}" r="1" opacity="${o}"/>`).join("")}</g>
+  <path d="M0 74C50 52 86 66 130 54S214 44 262 34 326 36 360 26V132H0z" fill="#1d2c49"/><path d="M0 98C60 78 120 92 190 72S310 60 360 50V132H0z" fill="#19263e"/>
+  <path d="${nastro(st,25,9,1)}" transform="translate(0 4)" fill="#080d18" opacity=".55"/><path d="${nastro(st,25,9,1.200)}" fill="#6b80a8"/><path d="${nastro(st,25,9)}" fill="url(#ms)"/><path d="${curva(st)}" fill="none" stroke="#b9c8e2" stroke-width="1.200" stroke-dasharray="6 7" opacity=".75"/>
+  ${f?`<path mask="url(#mm)" d="${nastro(fat,25,9)}" fill="url(#mg)"/>`:""}
+  ${v.map((g,i)=>{const[x,y]=pt[i+1],R=13-3.500*(i+1)/n,gr=!g.id,qui=!gr&&f&&!i,lab=qui?"Sei qui":gr?g.anno:whenS(g.when),forte=qui||g===s.prossimo;return(gr?gruppoSvg(g,x,y,R):tappaSvg(g,x,y,g===s.prossimo,R))+`<text x="${x}" y="${i%2?y+R+(qui?18:14):y-R-(qui?10:6)}" text-anchor="middle" font-size="12" font-weight="${forte?600:400}" fill="${forte?"#f4c26b":"#c5d0e0"}">${esc(lab)}</text>`}).join("")}
+  ${f?`<circle class="qui" cx="${qx}" cy="${qy}" r="18" fill="none" stroke="#f4c26b" stroke-width="1.500"/>`:n?`<circle class="qui" cx="24" cy="99" r="11" fill="#f4c26b" opacity=".35"/><circle cx="24" cy="99" r="5.500" fill="#f4c26b" stroke="#fff3d9" stroke-width="1.500"/><text x="6" y="126" font-size="12" font-weight="600" fill="#f4c26b">Sei qui</text>`:""}</svg>`;
 }
 function len(pt){let t=0;for(let i=1;i<pt.length;i++)t+=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1])*1.15;return Math.ceil(t)}
 
 /* ---------- contatori ---------- */
 function cTedesco(){const f=vive().filter(a=>a.area==="tedesco"&&a.status==="fatta"),m=meseOra(),t=l=>l.reduce((s,a)=>s+(a.minutes||0),0);const te=[...S().tests].sort((a,b)=>b.date.localeCompare(a.date));return{tot:t(f),mese:t(f.filter(a=>a.date.startsWith(m))),senza:f.filter(a=>a.minutes==null).length,test:te}}
 function cPalestra(da,a){const l=vive().filter(x=>x.area==="palestra"&&x.date>=da&&x.date<=a),pr=l.filter(x=>x.src!=="registro"&&!x.optional&&x.status!=="spostata"),f=l.filter(x=>x.status==="fatta").length,n=pr.filter(x=>x.status==="fatta").length;return{prog:pr.length,fatte:n,extra:f-n}}
+const minGiorni=()=>{const l=monday(today());return[0,1,2,3,4,5,6].map(i=>{const d=addD(l,i);return vive().filter(a=>a.area==="tedesco"&&a.status==="fatta"&&a.date===d).reduce((s,a)=>s+(a.minutes||0),0)})};
+const barre=(m,gr)=>{const M=Math.max(...m,1),h=gr?56:18,b=x=>`<i class="${x?"y":""}" style="height:${x?Math.max(5,Math.round(h*x/M)):3}px"></i>`;return`<div class="bar${gr?" gr":""}" ${gr?"":'aria-hidden="true"'} style="--c:var(--tedesco)">${m.map((x,i)=>gr?`<div>${x||""}${b(x)}${"LMMGVSD"[i]}</div>`:b(x)).join("")}</div>`};
+const punti=(f,t,c)=>t?`<div class="pt" aria-hidden="true" style="--c:var(--${c})">${Array.from({length:Math.min(t,24)},(_,i)=>`<i class="${i<f?"y":""}"></i>`).join("")}</div>`:'<div class="pt"></div>';
 const palMese=()=>cPalestra(meseOra()+"-01",meseOra()+"-31");
 const palSett=()=>{const l=monday(today());return cPalestra(l,addD(l,6))};
+
+const CAT=["lavoro","tedesco","dfa","digitale","palestra"];
+const tappaSett=a=>["tedesco","dfa","digitale"].includes(cat(a))&&/^(test|prova|esame|simulazione|consegna|iscrizione|presentazione|hospitation|prüfung)\b/i.test(a.title);
+/* legge soltanto gli stati registrati a mano; le voci spostate valgono nel nuovo giorno */
+function periodoC(da,fa){
+  const w=vive().filter(a=>a.date>=da&&a.date<=fa&&a.status!=="spostata").sort((a,b)=>a.date.localeCompare(b.date)||ord(a,b)),p=S().prova,o={da,fa};
+  for(const k of CAT){const l=w.filter(a=>cat(a)===k),ex=l.filter(a=>k!=="lavoro"&&(a.src==="registro"||a.optional)),pr=l.filter(a=>!ex.includes(a)),fat=x=>x.filter(a=>a.status==="fatta");
+    o[k]={pr,ex,fatte:fat(pr).length,extra:fat(ex).length,min:fat(l).reduce((t,a)=>t+(a.minutes||0),0),tappe:l.filter(tappaSett).map(a=>({t:a.title,d:a.date,ok:a.status==="fatta",id:a.id}))}}
+  if(p&&p.date>=da&&p.date<=fa&&!o.dfa.tappe.some(x=>x.d===p.date))o.dfa.tappe.push({t:p.title,d:p.date,ok:false,id:null});
+  return o;
+}
+const settimanaOra=()=>{const da=monday(today());return periodoC(da,addD(da,6))};
+const unita=(k,n)=>k==="lavoro"?(n===1?"turno":"turni"):n===1?"sessione":"sessioni";
+const tappeH=l=>l.length?`<div class="tps">${l.map(x=>`<${x.id?"button type=\"button\"":"a"} class="tp" ${x.id?`data-a="apri" data-id="${x.id}"`:'href="#area-dfa"'}>${ic(x.ok?"ok":"a_altro")}<span>${esc(x.t)}</span><span class="dim">${fmt(x.d,{weekday:"short",day:"numeric"})}</span></${x.id?"button":"a"}>`).join("")}</div>`:"";
+function schedaSett(){
+  const s=settimanaOra();
+  const riga=k=>{const c=s[k],n=c.pr.length,x=[n?(k==="lavoro"?`${c.fatte} ${c.fatte===1?"turno svolto":"turni svolti"} su ${n}`:`${c.fatte} ${unita(k,c.fatte)} su ${n}`):"Nessuna attività prevista",k==="tedesco"&&c.min?hm(c.min):"",c.extra?`${n?"più ":""}${c.extra} extra`:""].filter(Boolean).join(" · ");
+    return`<div class="wk"><button class="ws" data-a="sett1" data-k="${k}">${em(k)}<span><b>${NC[k]}</b><br><span class="xs dim">${x}</span></span>${n?`<span class="pt" aria-hidden="true" style="--c:var(--fatto)">${Array.from({length:Math.min(n,14)},(_,i)=>`<i class="${i<c.fatte?"y":""}"></i>`).join("")}</span>`:"<span></span>"}</button>${tappeH(c.tappe)}</div>`};
+  return`<section class="card sw" aria-label="Questa settimana"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><h2 style="margin:0;font-size:18px">Questa settimana</h2><span class="xs dim">${fmt(s.da,{day:"numeric",month:"short"})} – ${fmt(s.fa,{day:"numeric",month:"short"})}</span></div>${CAT.map(riga).join("")}</section>`;
+}
+function riepilogoMese(k){
+  const s=periodoC(k+"-01",k+"-31"),fut=k>meseOra(),nome=MESI[+k.slice(5)-1];
+  const riga=c=>{const x=s[c],n=x.pr.length,lez=c==="dfa"?x.pr.filter(a=>a.kind==="fisso"&&!tappaSett(a)).length:0;
+    const sub=[n?`${n} ${unita(c,n)} in agenda${lez?`, ${lez===1?"compresa 1 lezione":`comprese ${lez} lezioni`}`:""}`:"Niente in agenda",c==="tedesco"&&x.min?hm(x.min)+" studiati":"",x.extra?`più ${x.extra} extra`:""].filter(Boolean).join(" · ");
+    return`<div class="wk"><div class="ws">${em(c)}<span><b>${NC[c]}</b><br><span class="xs dim">${sub}</span></span><span class="big">${!fut&&(n||x.fatte)?x.fatte:""}</span></div>${tappeH(x.tappe)}</div>`};
+  return`<div class="card sw mese"><h3 style="font-size:17px;margin-bottom:4px">${fut?"In agenda":"Svolto"} ${nome[0]==="a"?"ad":"a"} ${nome}</h3>${CAT.map(riga).join("")}</div>`;
+}
+function foglioSett(k){
+  const s=settimanaOra(),c=s[k],r=a=>{const f=a.status==="fatta",ok=confermabile(a);return`<div class="wr"><span class="sm dim">${fmt(a.date,{weekday:"short",day:"numeric"})}</span><button type="button" data-a="apri" data-id="${a.id}">${esc(a.title)}<br><span class="xs dim">${a.src==="registro"?"Registrata a mano":esc(orarioC(a))}${a.status==="saltata"?" · Saltata":""}${f&&a.minutes!=null?" · "+hm(a.minutes):""}</span></button>${ok&&a.src!=="registro"?`<button type="button" class="chk${a.id===appenaF?" pop":""}" data-a="sett1F" data-k="${k}" data-id="${a.id}" aria-pressed="${f}" aria-label="${fattaT(a)}: ${esc(a.title)}, ${longD(a.date)}"><span class="${f?"y":""}">${f?ic("ok"):""}</span></button>`:f?`<span class="chk"><span class="y">${ic("ok")}</span></span>`:'<span class="xs dim">in programma</span>'}</div>`};
+  foglio(`<h3>${em(k)}${NC[k]}, questa settimana</h3><p class="sm dim">${c.pr.length?`${c.fatte} su ${c.pr.length} ${k==="lavoro"?"turni svolti. Tocca il cerchio per confermare un turno: l'orario non cambia.":"sessioni fatte."}`:"Nessuna attività prevista."}</p>${c.pr.map(r).join("")}${c.ex.length?`<h3 style="font-size:16px;margin-top:14px">Facoltative ed extra</h3><p class="xs dim">Non fanno parte del conteggio delle programmate.</p>${c.ex.map(r).join("")}`:""}<div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`);
+}
 
 /* ---------- pezzi di schermata ---------- */
 const ST={fatta:"Fatta",saltata:"Saltata",spostata:"Spostata"};
 function statoT(a){
   if(!a.status)return a.movedFrom&&act(a.movedFrom)?`Spostata da ${shortD(act(a.movedFrom).date)}`:"";
   if(a.status==="spostata"){const t=act(a.movedTo);return t&&!t.deleted?"Spostata a "+shortD(t.date):"Spostata"}
-  return ST[a.status]+(a.status==="fatta"&&a.minutes!=null?" · "+hm(a.minutes):"");
+  return(a.status==="fatta"?fattaT(a):ST[a.status])+(a.status==="fatta"&&a.minutes!=null?" · "+hm(a.minutes):"");
 }
+const daTurno=a=>a.kind==="turno"&&!libero(a);
+/* un turno si conferma solo dal giorno in cui inizia */
+const confermabile=a=>a.kind==="indicativo"||(a.date<=today()&&(a.kind==="fisso"||daTurno(a)));
+const fattaT=a=>a.kind==="indicativo"?"Fatta":"Svolto";
 const segnabile=a=>a.kind==="indicativo";
 const tragitto=a=>a.kind==="indicativo"&&/^tragitto\b/i.test(a.title);
 function riga(a,pieno){
@@ -223,13 +324,13 @@ function riga(a,pieno){
   const c=(a.kind==="indicativo"?"ind":"fix")+(a.status==="saltata"||a.status==="spostata"?" off":"");
   const t=a.start?(a.kind==="indicativo"?"circa<br>":"")+a.start+(a.end?(a.kind==="indicativo"?"–":"<br>")+a.end:""):a.kind==="indicativo"?"senza orario":"";
   const st=statoT(a);
-  const sub=[a.kind!=="indicativo"&&a.end&&a.end<a.start?"Finisce "+shortD(addD(a.date,1)).toLowerCase():"",a.kind==="turno"?ic("lock")+" Turno":a.kind==="fisso"?ic("lock")+" Orario fisso":"",a.optional?"Facoltativa":"",st?`<span class="st ${a.status||""}">${esc(st)}</span>`:""].filter(Boolean).reverse().join(" · ");
-  const body=`<button data-a="apri" data-id="${a.id}"><span class="n">${a.area!=="altro"?dot(a.area):""}${esc(a.title)}</span>${sub?`<br><span class="xs dim">${sub}</span>`:""}</button>`;
+  const sub=[a.kind!=="indicativo"&&a.end&&a.end<a.start?"Finisce "+shortD(addD(a.date,1)).toLowerCase():"",a.kind==="turno"&&!libero(a)?ic("lock")+" Turno":a.kind==="fisso"?ic("lock")+" Orario fisso":"",a.optional?"Facoltativa":"",st?`<span class="st ${a.status||""}">${esc(st)}</span>`:""].concat(nomeC(a)).filter(Boolean).reverse().join(" · ");
+  const body=`<button data-a="apri" data-id="${a.id}"><span class="n">${em(cat(a))}${esc(a.title)}</span>${sub?`<br><span class="xs dim">${sub}</span>`:""}</button>`;
   let dx="";
-  if(!pieno&&segnabile(a)&&a.status!=="saltata"&&a.status!=="spostata")dx=`<button class="chk" data-a="${a.status?"apri":"fatta"}" data-id="${a.id}" aria-label="${a.status?"Correggi":"Segna come fatta"}: ${esc(a.title)}"><span class="${a.status?"y":""}">${a.status?ic("ok"):""}</span></button>`;
-  if(pieno&&a.status)dx=`<button class="btn sm" data-a="apri" data-id="${a.id}">Correggi</button>`;
+  if((!pieno||!segnabile(a))&&confermabile(a)&&a.status!=="saltata"&&a.status!=="spostata")dx=`<button class="chk${a.id===appenaF?" pop":""}" data-a="${a.status?"apri":"fatta"}" data-id="${a.id}" aria-label="${a.status?"Correggi":"Segna come "+fattaT(a).toLowerCase()}: ${esc(a.title)}"><span class="${a.status?"y":""}">${a.status?ic("ok"):""}</span></button>`;
+  if(pieno&&a.status&&segnabile(a))dx=`<button class="btn sm" data-a="apri" data-id="${a.id}">Correggi</button>`;
   const bt=pieno&&segnabile(a)&&!a.status?`<div class="bt row"><button class="btn sm" data-a="fatta" data-id="${a.id}">Fatta</button><button class="btn sm" data-a="saltata" data-id="${a.id}">Saltata</button><button class="btn sm" data-a="sposta" data-id="${a.id}">Sposta</button></div>`:"";
-  return`<div class="a ${c}"><span class="t">${t}</span>${body}${dx}${bt}</div>`;
+  return`<div class="a ${c}${a.id===appenaF?" lum":""}"><span class="t">${t}</span>${body}${dx}${bt}</div>`;
 }
 const daIeri=d=>delGiorno(addD(d,-1)).filter(a=>a.kind!=="indicativo"&&a.end&&a.end<a.start).map(a=>`<p class="sm dim">${ic("lock")} Fino alle ${a.end}: ${esc(a.title)}, iniziato ieri</p>`).join("");
 const indietro=(t,h="home")=>`<div style="display:flex;align-items:center;gap:4px;margin-left:-10px"><a class="ico" href="#${h}" aria-label="Indietro" style="color:inherit">${ic("l")}</a><h1>${t}</h1></div>`;
@@ -240,16 +341,18 @@ const V={};
 V.home=()=>{
   const s=strada(),l=delGiorno(today()),n=(()=>{let k=0,i=0;for(;i<l.length;i++)if(!tragitto(l[i])&&++k>5)break;return i})(),t=cTedesco(),g=palMese(),pr=S().tappe.find(x=>!x.done),df=S().goals.filter(x=>x.area==="dfa"&&x.status==="raggiunto").length,p=S().prova;
   const top=`<div><h1>Il mio percorso</h1><span class="sm dim">${longD(today())}</span></div>`;
-  let h=`<section class="card road"><a href="#percorso" style="color:inherit;text-decoration:none;display:block">${stradaMini()}<div class="sm" style="margin-top:4px">${s.prossimo?`<span style="color:var(--gold)">Prossima tappa:</span> ${esc(s.prossimo.title)}`:s.tutti.length?"Nessuna tappa aperta in questo momento":"La strada parte quando attivi il primo traguardo"}</div><div class="xs dim">${s.fatti} ${s.fatti===1?"risultato confermato":"risultati confermati"}${s.proposte.length?` · <b style="color:var(--gold)">${s.proposte.length} da valutare</b>`:""}</div></a></section>
+  const ms=minGiorni(),ts=ms.reduce((a,b)=>a+b,0),td=S().goals.filter(x=>x.area==="dfa"&&x.status!=="proposta").length,tp=S().tappe,tf=tp.filter(x=>x.done).length;
+  const sch=(a,b,x,i)=>`<a class="card" href="#area-${a}"><div class="hd2">${ie(a)}${AREE[a]}</div><div class="${b.length>14?"tit":"big"}">${b}</div><div class="xs dim">${x}</div>${i}</a>`;
+  let h=`<section class="card road"><a href="#percorso" style="color:inherit;text-decoration:none;display:block">${stradaMini()}<div class="tx"><div class="sm">${s.prossimo?`<span style="color:var(--gold)">Prossima tappa:</span> ${esc(s.prossimo.title)}`:s.tutti.length?"Nessuna tappa aperta in questo momento":"La strada parte quando attivi il primo traguardo"}</div><div class="xs dim">${s.fatti} ${s.fatti===1?"risultato confermato":"risultati confermati"}${s.proposte.length?` · <b style="color:var(--gold)">${s.proposte.length} da valutare</b>`:""}</div></div></a>${piuAvanti()}</section>
   <section class="areas" aria-label="Aree">
-  <a class="card" href="#area-tedesco"><span class="sm">${dot("tedesco")}Tedesco</span><div class="big">${hm(t.mese)}</div><div class="xs dim">studiati questo mese<br>${t.test[0]?"Test: "+esc(t.test[0].result):"Nessun test registrato"}</div></a>
-  <a class="card" href="#area-dfa"><span class="sm">${dot("dfa")}DFA</span><div class="big">${df} ${df===1?"traguardo":"traguardi"}</div><div class="xs dim">${df===1?"completato":"completati"}<br>${p?"Prova: "+esc(p.title)+(p.date?", "+fmt(p.date,{day:"numeric",month:"short"}):""):"Prossima prova da inserire"}</div></a>
-  <a class="card" href="#area-digitale"><span class="sm">${dot("digitale")}Digitale</span><div style="font-weight:600;margin:2px 0">${esc(S().progetto||"Progetto da scegliere")}</div><div class="xs dim">${pr?"Ora: "+esc(pr.text):"Prossima tappa da inserire"}</div></a>
-  <a class="card" href="#area-palestra"><span class="sm">${dot("palestra")}Palestra</span><div class="big">${g.prog?`${g.fatte} su ${g.prog}`:g.fatte+g.extra}</div><div class="xs dim">${g.prog?"sessioni programmate"+(g.extra?`, più ${g.extra} ${g.extra===1?"facoltativa":"facoltative"}`:""):"sessioni svolte"}<br>questo mese</div></a></section>
+  ${sch("tedesco",hm(ts),"studiati questa settimana"+(t.test[0]?"<br>Test: "+esc(t.test[0].result):""),barre(ms))}
+  ${sch("dfa",df+" "+(df===1?"traguardo":"traguardi"),(p?esc(p.title)+(p.date?", "+fmt(p.date,{day:"numeric",month:"short"}):""):"Prossima prova da inserire"),punti(df,td,"dfa"))}
+  ${sch("digitale",esc(S().progetto||"Da scegliere"),pr?"Ora: "+esc(pr.text):tp.length?"Tappe completate":"Prossima tappa da inserire",punti(tf,tp.length,"digitale"))}
+  ${sch("palestra",g.prog?`${g.fatte} su ${g.prog}`:String(g.fatte+g.extra),(g.prog?"programmate questo mese"+(g.extra?`<br>più ${g.extra} ${g.extra===1?"facoltativa":"facoltative"}`:""):"sessioni questo mese"),punti(g.fatte,g.prog,"palestra"))}</section>
   <h2 style="margin-top:14px">Oggi</h2><div class="stack">${daIeri(today())}${l.slice(0,n).map(a=>riga(a)).join("")}`;
   if(l.length>n)h+=`<a class="btn" style="display:block;color:inherit;text-decoration:none" href="#oggi">Altre ${l.length-n}</a>`;
   if(!l.length)h+=S().acts.length?`<p class="dim">Nessuna voce per oggi.</p>`:`<div class="card"><b>L'agenda è vuota</b><p class="sm dim">Importa il mese preparato nell'altra chat, oppure guarda l'app con dati dimostrativi.</p><div class="row"><a class="btn pri" style="text-decoration:none" href="#importa">Importa</a>${demo()?"":'<button class="btn" data-a="demo">Guarda la demo</button>'}</div></div>`;
-  return[top,h+"</div>"];
+  return[top,h+"</div>"+schedaSett()];
 };
 V.oggi=()=>{
   const d=giorno||today(),l=delGiorno(d);
@@ -259,18 +362,44 @@ V.oggi=()=>{
 V.settimana=()=>{
   const l=addD(monday(today()),sett*7),f=addD(l,6);
   const top=`<button class="ico" data-a="sett" data-n="-1" aria-label="Settimana prima">${ic("l")}</button><div style="text-align:center"><h1 style="font-size:19px">${fmt(l,{day:"numeric",month:"short"})} – ${fmt(f,{day:"numeric",month:"short",year:"numeric"})}</h1>${sett?'<button class="xs" data-a="sett0" style="color:var(--gold);min-height:32px">Questa settimana</button>':'<span class="xs dim">Questa settimana</span>'}</div><button class="ico" data-a="sett" data-n="1" aria-label="Settimana dopo">${ic("r")}</button>`;
-  let h="";
+  let h=sceltaV("settimana");
   for(let i=0;i<7;i++){const d=addD(l,i),x=delGiorno(d);
-    h+=`<section class="day ${d===today()?"now":""}"><button class="hd" data-a="vaiGiorno" data-d="${d}"><span>${longD(d)}</span>${ic("r")}</button>${x.map(a=>`<button class="ln" data-a="apri" data-id="${a.id}"><span class="${a.kind==="indicativo"?"dim":""}" style="${a.kind==="indicativo"?"":"font-weight:600"}">${a.start?(a.kind==="indicativo"?"ca. ":"")+orario(a):"–"}</span><span>${a.kind!=="indicativo"?ic("lock")+" ":a.area!=="altro"?dot(a.area):""}<span style="${a.status==="saltata"||a.status==="spostata"?"text-decoration:line-through;color:var(--dim)":""}">${esc(a.title)}</span>${a.optional?' <span class="xs dim">facoltativa</span>':""}${statoT(a)?` <span class="st ${a.status||""}">${esc(statoT(a))}</span>`:""}</span></button>`).join("")||'<span class="sm dim">Nessuna voce</span>'}</section>`}
+    h+=`<section class="day ${d===today()?"now":""}"><button class="hd" data-a="vaiGiorno" data-d="${d}"><span>${longD(d)}</span>${ic("r")}</button>${x.map(a=>`<button class="ln" data-a="apri" data-id="${a.id}"><span class="${a.kind==="indicativo"?"dim":""}" style="${a.kind==="indicativo"?"":"font-weight:600"}">${a.start?(a.kind==="indicativo"?"ca. ":"")+orario(a):"–"}</span><span>${em(cat(a))}<span style="${a.status==="saltata"||a.status==="spostata"?"text-decoration:line-through;color:var(--dim)":""}">${esc(a.title)}</span>${nomeC(a)?` <span class="xs dim">${nomeC(a)}</span>`:""}${a.kind!=="indicativo"&&!libero(a)?` <span class="dim lk">${ic("lock")}</span>`:""}${a.optional?' <span class="xs dim">facoltativa</span>':""}${statoT(a)?` <span class="st ${a.status||""}">${esc(statoT(a))}</span>`:""}</span></button>`).join("")||'<span class="sm dim">Nessuna voce</span>'}</section>`}
   return[top,h];
 };
+const sceltaV=k=>`<nav class="sg" aria-label="Vista">${[["settimana","Settimana"],["anno","Anno"]].map(([a,b])=>`<a href="#${a}" ${a===k?'aria-current="page"':""}>${b}</a>`).join("")}</nav>`;
+const libero=a=>/^(libero|riposo|ferie|frei|urlaub|permesso|malattia)\b/i.test(a.title);
+/* verde solo se in quel giorno, non futuro, c'e' almeno un'attivita' verso gli obiettivi segnata come fatta */
+const utile=a=>a.status==="fatta"&&a.kind!=="turno"&&SCHEDE.includes(a.area)&&a.date<=today();
+function tipoG(l){if(l.some(utile))return"ob";return l.some(a=>a.src!=="registro"&&a.status!=="spostata"&&(a.kind==="turno"&&!libero(a)||a.kind==="fisso"&&a.area==="dfa"))?"tu":""}
+const perData=()=>{const m={};for(const a of vive())(m[a.date]??=[]).push(a);return m};
+const LEG='<div class="leg"><span><i style="background:var(--fatto)"></i>Verso i miei obiettivi</span><span><i style="background:#465876"></i>Turno o corso</span><span><i style="background:#1f2b44;box-shadow:inset 0 0 0 1px #465876"></i>Altri giorni</span></div>';
+const LEGC=`<div class="leg">${CAT.map(k=>`<span>${em(k)}${k==="lavoro"?"Lavoro e turni":NC[k]}</span>`).join("")}</div>`;
+const TIPO={ob:"attività fatta verso i miei obiettivi",tu:"turno o corso"};
+let anno=null;
+const griglia=(y,m)=>{const g=[],o=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();for(let i=0;i<o;i++)g.push(null);for(let d=1;d<=n;d++)g.push(y+"-"+p2(m+1)+"-"+p2(d));return g};
+V.anno=()=>{
+  const y=anno||+today().slice(0,4),M=perData(),t=today();
+  const top=`<button class="ico" data-a="anno" data-n="-1" aria-label="Anno prima">${ic("l")}</button><h1>${y}</h1><button class="ico" data-a="anno" data-n="1" aria-label="Anno dopo">${ic("r")}</button>`;
+  return[top,sceltaV("anno")+LEG+LEGC+`<div class="yr">${MESI.map((n,m)=>`<button data-a="mese" data-m="${m}" data-y="${y}" aria-label="${cap(n)} ${y}, apri"><b>${cap(n)}</b><span class="cal" aria-hidden="true">${griglia(y,m).map(d=>`<i class="${d?tipoG(M[d]||[])+(d===t?" ogg":""):"no"}"></i>`).join("")}</span></button>`).join("")}</div>`];
+};
+function foglioMese(y,m,sel){
+  const M=perData(),t=today(),k=y+"-"+p2(m+1),l=sel?(M[sel]||[]).sort(ord):[],g=S().goals.filter(x=>x.status!=="proposta"&&x.when===k);
+  foglio(`<h3>${cap(MESI[m])} ${y}</h3><div class="cal xl">${[..."LMMGVSD"].map(x=>`<span>${x}</span>`).join("")}${griglia(y,m).map(d=>{if(!d)return"<span></span>";const x=M[d]||[],c=tipoG(x),z=x.find(a=>a.area==="dfa"&&a.kind==="fisso")||x.find(a=>a.kind==="turno");return`<button type="button" class="${c}${d===t?" ogg":""}${d===sel?" sel":""}" data-a="meseG" data-y="${y}" data-m="${m}" data-d="${d}" aria-label="${longD(d)}${c?", "+TIPO[c]:""}" aria-pressed="${d===sel}">${+d.slice(8)}<small>${z?.kind==="fisso"?"DFA":z?esc(z.title.length>6?z.title.slice(0,3)+".":z.title):x.length?"·":"&nbsp;"}</small></button>`}).join("")}</div><div style="margin-top:12px">${LEG+LEGC}</div>
+  ${sel?`<h3 style="font-size:17px">${longD(sel)}</h3>${l.map(a=>`<div class="ln"><span class="${a.kind==="indicativo"?"dim":""}">${a.start?(a.kind==="indicativo"?"ca. ":"")+orario(a):"–"}</span><span>${em(cat(a))}${esc(a.title)}${nomeC(a)?` <span class="xs dim">${nomeC(a)}</span>`:""}${a.kind!=="indicativo"&&!libero(a)?` <span class="dim lk">${ic("lock")}</span>`:""}${statoT(a)?` <span class="st ${a.status||""}">${esc(statoT(a))}</span>`:""}</span></div>`).join("")||'<p class="sm dim">Nessuna voce.</p>'}`:'<p class="sm dim">Tocca un giorno per vedere turni e attività.</p>'}
+  ${riepilogoMese(k)}
+  ${g.length?`<h3 style="font-size:17px;margin-top:14px">Traguardi del mese</h3>${g.map(x=>`<p class="sm">${dot(x.area)}${esc(x.title)}${x.status==="raggiunto"?' <span style="color:var(--gold)">confermato</span>':""}</p>`).join("")}`:""}
+  <div class="row">${sel?`<button type="button" class="btn pri" data-a="vaiGiorno" data-d="${sel}">Apri il giorno</button>`:""}<button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`);
+}
+const chip=(g,s)=>g.status==="proposta"?`<span class="chip val">Da valutare</span>`:g.status==="raggiunto"?`<span class="chip ok">${ic("ok")}Confermato</span>`:bloccato(g)?`<span class="chip chi">${ic("lock")}Chiuso fino a ${whenT(daQuando(g))}</span>`:g===s?.prossimo?`<span class="chip pro">Attivo · prossima tappa</span>`:`<span class="chip att">Attivo</span>`;
 V.percorso=()=>{
-  const s=strada(),H=116,n=s.tutti.length;
+  const s=strada(),H=122,n=s.tutti.length;
   let h="";
-  if(s.proposte.length)h+=`<h2>Da valutare</h2><p class="sm dim">Non sono sulla strada finché non li attivi.</p>${s.proposte.length>1?`<button class="btn" data-a="gTutti" style="width:100%;margin-bottom:8px">Attiva tutti i ${s.proposte.length} traguardi</button>`:""}<div class="stack">${s.proposte.map(g=>`<div class="card"><span class="sm dim">${dot(g.area)}${AREE[g.area]} · ${whenT(g.when)}</span><div style="font-weight:600">${esc(g.title)}</div>${g.note?`<p class="sm dim">${esc(g.note)}</p>`:""}${bloccato(g)?`<p class="xs dim">${ic("lock")} Anche se lo attivi, resta chiuso fino a ${whenT(daQuando(g))}.</p>`:""}<div class="row" style="margin-top:8px"><button class="btn pri" data-a="gAttiva" data-id="${g.id}">Attiva</button><button class="btn" data-a="gMod" data-id="${g.id}">Modifica</button><button class="btn" data-a="gElim" data-id="${g.id}">Scarta</button></div></div>`).join("")}</div>`;
+  if(s.proposte.length)h+=`<h2>Da valutare</h2><p class="sm dim">Non sono sulla strada finché non li attivi.</p>${s.proposte.length>1?`<button class="btn" data-a="gTutti" style="width:100%;margin-bottom:8px">Attiva tutti i ${s.proposte.length} traguardi</button>`:""}<div class="stack">${s.proposte.map(g=>`<div class="card val"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="hd2">${ia(g.area)}<span class="sm dim" style="font-weight:400">${AREE[g.area]} · ${whenT(g.when)}</span></span>${chip(g)}</div><div style="font-weight:600;margin-top:8px">${esc(g.title)}</div>${g.note?`<p class="sm dim">${esc(g.note)}</p>`:""}${bloccato(g)?`<p class="xs dim">${ic("lock")} Anche se lo attivi, resta chiuso fino a ${whenT(daQuando(g))}.</p>`:""}<div class="row" style="margin-top:8px"><button class="btn pri" data-a="gAttiva" data-id="${g.id}">Attiva</button><button class="btn" data-a="gMod" data-id="${g.id}">Modifica</button><button class="btn" data-a="gElim" data-id="${g.id}">Scarta</button></div></div>`).join("")}</div>`;
   if(n){
-    const pt=[[50,4],...s.tutti.map((_,i)=>[i%2?72:28,24+i*H+H/2])],hh=24+n*H,L=len(pt.slice(0,s.fatti+1));
-    h+=`<h2>La strada</h2><ol class="way" style="padding-top:24px"><svg class="w" height="${hh}" viewBox="0 0 100 ${hh}" aria-hidden="true"><path d="${curva(pt,1)}" fill="none" stroke="#2c3a52" stroke-width="18" stroke-linecap="round"/><path d="${curva(pt,1)}" fill="none" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="7 8"/>${s.fatti?`<path class="${appenaConf?"draw":""}" style="--l:${L}" d="${curva(pt.slice(0,s.fatti+1),1)}" fill="none" stroke="#f4c26b" stroke-width="6" stroke-linecap="round"/>`:""}${s.tutti.map((g,i)=>tappaSvg(g,pt[i+1][0],pt[i+1][1],g===s.prossimo,13)).join("")}</svg>${s.tutti.map(g=>`<li><button class="g" data-a="gApri" data-id="${g.id}"><span class="xs dim">${dot(g.area)}${AREE[g.area]} · ${whenT(g.when)}</span><span class="cl">${esc(g.title)}</span><span class="xs" style="color:${g.status==="raggiunto"||g===s.prossimo?"var(--gold)":"var(--dim)"}">${g.status==="raggiunto"?"Confermato"+(g.doneOn?" il "+fullD(g.doneOn):""):bloccato(g)?"Chiuso fino a "+whenT(daQuando(g)):g===s.prossimo?"Prossima tappa":"In programma"}</span></button></li>`).join("")}</ol>`;
+    const pt=[[50,4],...s.tutti.map((_,i)=>[i%2?74:28,24+i*H+H/2])],hh=24+n*H,L=len(pt.slice(0,s.fatti+1));
+    const dp=curva(pt,1),st=(c,w,x="")=>`<path d="${dp}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+    h+=`<h2>La strada</h2><ol class="way" style="padding-top:24px"><svg class="w" height="${hh}" viewBox="0 0 100 ${hh}" aria-hidden="true"><defs>${oro("v")}<linearGradient id="vs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#33456a"/><stop offset=".5" stop-color="#4c618a"/><stop offset="1" stop-color="#33456a"/></linearGradient></defs>${st("#080d18",25,'opacity=".6" transform="translate(2 5)"')}${st("#6b80a8",24)}${st("url(#vs)",21)}${st("#b9c8e2",1.500,'stroke-dasharray="7 8" opacity=".75"')}${s.fatti?`<path class="${appenaConf?"draw":""}" style="--l:${L}" d="${curva(pt.slice(0,s.fatti+1),1)}" fill="none" stroke="#eab04c" stroke-width="12" stroke-linecap="round"/>`:""}${s.fatti?"":'<circle cx="50" cy="6" r="6" fill="#f4c26b" stroke="#fff3d9" stroke-width="1.500"/>'}${s.tutti.map((g,i)=>tappaSvg(g,pt[i+1][0],pt[i+1][1],g===s.prossimo,18,"v")).join("")}${s.fatti?`<circle class="qui" cx="${pt[s.fatti][0]}" cy="${pt[s.fatti][1]}" r="24" fill="none" stroke="#f4c26b" stroke-width="1.500"/>`:""}</svg>${s.tutti.map((g,i)=>`<li><button class="g" data-a="gApri" data-id="${g.id}"><span class="xs dim">${AREE[g.area]} · ${whenT(g.when)}</span><span class="cl"${bloccato(g)?' style="color:var(--dim)"':""}>${esc(g.title)}</span><span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px">${chip(g,s)}${i===s.fatti-1?'<span class="xs" style="color:var(--gold);font-weight:600">Sei qui</span>':""}</span></button></li>`).join("")}</ol>`;
   }else if(!s.proposte.length)h+=`<div class="card"><b>Nessun traguardo</b><p class="sm dim">Importa i traguardi proposti o scrivine uno. Prima di attivarlo potrai modificarlo.</p><a class="btn" style="display:block;color:inherit;text-decoration:none" href="#importa">Importa</a></div>`;
   h+=`<div class="row" style="margin-top:16px"><button class="btn" data-a="gNuovo">${ic("plus")} Nuovo traguardo</button></div><p class="xs dim">La strada avanza solo con i risultati che confermi. Le tappe non misurano quanto sei pronto a cambiare lavoro.</p>`;
   return[`<h1>Percorso</h1>`,h];
@@ -281,21 +410,21 @@ function storico(ar){
 }
 function tragArea(ar){
   const l=strada().tutti.filter(g=>g.area===ar);
-  return`<h2>Traguardi</h2>${l.map(g=>`<button class="card" style="margin-bottom:8px" data-a="gApri" data-id="${g.id}"><span class="xs dim">${whenT(g.when)}</span><div style="font-weight:600">${esc(g.title)}</div><span class="xs" style="color:${g.status==="raggiunto"?"var(--gold)":"var(--dim)"}">${g.status==="raggiunto"?"Confermato":bloccato(g)?"Chiuso fino a "+whenT(daQuando(g)):"Non ancora confermato"}</span></button>`).join("")||'<p class="sm dim">Nessun traguardo attivo in quest\'area.</p>'}<button class="btn" data-a="gNuovo" data-ar="${ar}" style="width:100%">${ic("plus")} Nuovo traguardo</button>`;
+  return`<h2>Traguardi</h2>${l.map(g=>`<button class="card" style="margin-bottom:8px" data-a="gApri" data-id="${g.id}"><span class="xs dim">${whenT(g.when)}</span><div style="font-weight:600;margin-bottom:6px">${esc(g.title)}</div>${chip(g)}</button>`).join("")||'<p class="sm dim">Nessun traguardo attivo in quest\'area.</p>'}<button class="btn" data-a="gNuovo" data-ar="${ar}" style="width:100%">${ic("plus")} Nuovo traguardo</button>`;
 }
 function vArea(ar){
   let h="";
   if(ar==="tedesco"){const t=cTedesco();
-    h=`<div class="card"><span class="sm dim">Tempo effettivamente studiato</span><div class="big" style="font-size:26px">${hm(t.mese)}</div><span class="sm dim">questo mese · ${hm(t.tot)} in totale${t.senza?`<br>${t.senza} ${t.senza===1?"attività svolta":"attività svolte"} senza durata, non ${t.senza===1?"conteggiata":"conteggiate"} nel tempo`:""}</span><button class="btn" data-a="registra" data-ar="tedesco" style="width:100%;margin-top:10px">${ic("plus")} Registra studio</button></div>
+    h=`<div class="card"><span class="sm dim">Tempo effettivamente studiato</span><div class="big" style="font-size:26px">${hm(t.mese)}</div><span class="sm dim">questo mese · ${hm(t.tot)} in totale${t.senza?`<br>${t.senza} ${t.senza===1?"attività svolta":"attività svolte"} senza durata, non ${t.senza===1?"conteggiata":"conteggiate"} nel tempo`:""}</span><div class="sm" style="margin-top:14px;font-weight:600">Minuti questa settimana</div>${barre(minGiorni(),1)}<button class="btn" data-a="registra" data-ar="tedesco" style="width:100%;margin-top:14px">${ic("plus")} Registra studio</button></div>
     <h2>Risultati dei test</h2>${t.test.map(x=>`<button class="ln" style="min-height:44px;border-top:1px solid var(--line)" data-a="test" data-id="${x.id}"><span class="dim">${fmt(x.date,{day:"numeric",month:"short",year:"2-digit"})}</span><span>${esc(x.name)}: <b>${esc(x.result)}</b>${x.note?`<br><span class="xs dim">${esc(x.note)}</span>`:""}</span></button>`).join("")||'<p class="sm dim">Nessun test registrato.</p>'}<button class="btn" data-a="test" style="width:100%;margin-top:6px">${ic("plus")} Aggiungi test</button>`}
   if(ar==="dfa"){const p=S().prova,l=S().goals.filter(x=>x.area==="dfa"&&x.status!=="proposta"),f=l.filter(x=>x.status==="raggiunto").length;
-    h=`<div class="card"><span class="sm dim">Traguardi completati</span><div class="big" style="font-size:26px">${f}</div><span class="sm dim">${l.length-f} ancora aperti</span></div><div class="card" style="margin-top:8px"><span class="sm dim">Prossima prova</span><div class="big">${p?esc(p.title):"Da inserire"}</div>${p?`<span class="sm dim">${p.date?longD(p.date)+" "+p.date.slice(0,4):"Data da definire"}</span>`:""}<button class="btn" data-a="prova" style="width:100%;margin-top:10px">${p?"Modifica prova":"Inserisci prova"}</button></div>`}
+    h=`<div class="card"><span class="sm dim">Traguardi completati</span><div class="big" style="font-size:26px">${f}</div><span class="sm dim">${l.length-f} ancora aperti</span>${punti(f,l.length,"dfa")}</div><div class="card" style="margin-top:8px"><span class="sm dim">Prossima prova</span><div class="big">${p?esc(p.title):"Da inserire"}</div>${p?`<span class="sm dim">${p.date?longD(p.date)+" "+p.date.slice(0,4):"Data da definire"}</span>`:""}<button class="btn" data-a="prova" style="width:100%;margin-top:10px">${p?"Modifica prova":"Inserisci prova"}</button></div>`}
   if(ar==="digitale"){const t=S().tappe,k=t.find(x=>!x.done);
-    h=`<div class="card"><span class="sm dim">Progetto attuale</span><div class="big">${esc(S().progetto||"Da scegliere")}</div><button class="btn" data-a="progetto" style="width:100%;margin-top:10px">${S().progetto?"Modifica progetto":"Inserisci progetto"}</button></div><h2>Tappe del progetto</h2>${t.map(x=>`<div style="display:flex;align-items:center;border-top:1px solid var(--line)"><button class="ico" data-a="tappaOk" data-id="${x.id}" aria-label="${x.done?"Riapri":"Completa"}: ${esc(x.text)}"><span class="chk" style="margin:0"><span class="${x.done?"y":""}">${x.done?ic("ok"):""}</span></span></button><button data-a="tappa" data-id="${x.id}" style="flex:1;min-height:48px;padding-left:8px"><span style="${x.done?"color:var(--dim)":""}">${esc(x.text)}</span>${x===k?'<br><span class="xs" style="color:var(--digitale)">Prossima tappa</span>':""}</button></div>`).join("")||'<p class="sm dim">Nessuna tappa.</p>'}<button class="btn" data-a="tappa" style="width:100%;margin-top:6px">${ic("plus")} Aggiungi tappa</button><p class="xs dim">Le tappe del progetto non fanno avanzare la strada.</p>`}
-  if(ar==="palestra"){const m=palMese(),w=palSett(),o=S().palestraSett,r=(t,c)=>`<div class="card"><span class="sm dim">${t}</span><div class="big" style="font-size:24px">${c.fatte} su ${c.prog}</div><span class="xs dim">programmate${c.extra?`<br>${c.extra} facoltative o extra`:""}</span></div>`;
+    h=`<div class="card"><span class="sm dim">Progetto attuale</span><div class="big">${esc(S().progetto||"Da scegliere")}</div>${t.length?`<span class="sm dim">${t.filter(x=>x.done).length} ${t.filter(x=>x.done).length===1?"tappa completata":"tappe completate"} su ${t.length}</span>${punti(t.filter(x=>x.done).length,t.length,"digitale")}`:""}<button class="btn" data-a="progetto" style="width:100%;margin-top:10px">${S().progetto?"Modifica progetto":"Inserisci progetto"}</button></div><h2>Tappe del progetto</h2>${t.map(x=>`<div style="display:flex;align-items:center;border-top:1px solid var(--line)"><button class="ico" data-a="tappaOk" data-id="${x.id}" aria-label="${x.done?"Riapri":"Completa"}: ${esc(x.text)}"><span class="chk" style="margin:0"><span class="${x.done?"y":""}">${x.done?ic("ok"):""}</span></span></button><button data-a="tappa" data-id="${x.id}" style="flex:1;min-height:48px;padding-left:8px"><span style="${x.done?"color:var(--dim)":""}">${esc(x.text)}</span>${x===k?'<br><span class="xs" style="color:var(--digitale)">Prossima tappa</span>':""}</button></div>`).join("")||'<p class="sm dim">Nessuna tappa.</p>'}<button class="btn" data-a="tappa" style="width:100%;margin-top:6px">${ic("plus")} Aggiungi tappa</button><p class="xs dim">Le tappe del progetto non fanno avanzare la strada.</p>`}
+  if(ar==="palestra"){const m=palMese(),w=palSett(),o=S().palestraSett,r=(t,c)=>`<div class="card"><span class="sm dim">${t}</span><div class="big" style="font-size:24px">${c.fatte} su ${c.prog}</div><span class="xs dim">programmate${c.extra?`<br>più ${c.extra} ${c.extra===1?"facoltativa":"facoltative"} o extra`:""}</span>${punti(c.fatte,c.prog,"palestra")}</div>`;
     h=`<div class="areas" style="margin:0">${r("Questa settimana",w)}${r("Questo mese",m)}</div><div class="card" style="margin-top:8px"><span class="sm dim">Obiettivo settimanale</span><div class="big">${o==null?"Non definito":o+(o===1?" sessione":" sessioni")}</div><div class="row" style="margin-top:10px"><button class="btn" data-a="obPal">${o==null?"Definisci":"Modifica"}</button><button class="btn" data-a="registra" data-ar="palestra">Registra sessione</button></div></div>`}
   if(ar==="dfa"||ar==="digitale")h+=`<button class="btn" data-a="registra" data-ar="${ar}" style="width:100%;margin-top:8px">${ic("plus")} Registra attività svolta</button>`;
-  return[indietro(dot(ar)+AREE[ar]),h+tragArea(ar)+storico(ar)];
+  return[indietro(`<span style="display:flex;align-items:center;gap:10px">${ie(ar)}${AREE[ar]}</span>`),h+tragArea(ar)+storico(ar)];
 }
 const RICH=`Trasforma l'agenda del mese in righe con questo formato, senza aggiungere altro testo:
 
@@ -321,7 +450,7 @@ V.altro=()=>{
   return[`<h1>Altro</h1>`,`<h2 style="margin-top:4px">Agenda e traguardi</h2><div class="card"><b>Importa</b><p class="sm dim">Aggiunge il mese o i traguardi a ciò che hai già. Non cancella lo storico.</p><a class="btn" href="#importa" style="display:block;color:inherit;text-decoration:none">Importa mese o traguardi</a></div>
   <h2>Backup</h2><div class="card">${demo()?'<p class="sm">Backup e ripristino non sono disponibili nella demo, così non si confondono con i tuoi dati.</p>':`<p class="sm dim" style="margin-top:0">Il backup contiene tutti i dati dell'app, in chiaro. ${b?"Ultima esportazione: "+new Date(b).toLocaleString("it-IT",{dateStyle:"medium",timeStyle:"short"}):"Nessuna esportazione finora."}</p><button class="btn pri" data-a="espo" style="width:100%">Esporta backup</button><p class="sm dim" style="margin-top:14px">Il ripristino sostituisce tutti i dati attuali, dopo una conferma.</p><button class="btn" data-a="ripr" style="width:100%">Ripristina da backup</button>${haPrec?'<button class="btn" data-a="annRip" style="width:100%;margin-top:8px">Annulla ultimo ripristino</button>':""}`}</div>
   <h2>Demo</h2><div class="card"><p class="sm dim" style="margin-top:0">Mostra l'app con dati inventati, separati dai tuoi. Quando esci spariscono.</p><button class="btn" data-a="${demo()?"esciDemo":"demo"}" style="width:100%">${demo()?"Esci dalla demo":"Apri la demo"}</button></div>
-  <h2>Stato dell'app</h2><div class="card sm"><p style="margin-top:0">Salvataggio sul dispositivo: <b>${ANTEPRIMA?"no, è un'anteprima":db?"attivo":"non disponibile"}</b></p><p>Protezione dalla pulizia automatica: <b>${persist?"attiva":"non concessa dal browser"}</b></p><p>Uso offline: <b>${offOk?"pronto":"non ancora pronto"}</b></p><p class="dim">I dati restano in questo browser. Non ci sono account, sincronizzazione o invio di dati. Versione 1.1</p>${instE?'<button class="btn pri" data-a="installa" style="width:100%">Installa sul telefono</button>':matchMedia("(display-mode:standalone)").matches?"<p>App installata.</p>":""}</div>`];
+  <h2>Stato dell'app</h2><div class="card sm"><p style="margin-top:0">Salvataggio sul dispositivo: <b>${ANTEPRIMA?"no, è un'anteprima":db?"attivo":"non disponibile"}</b></p><p>Protezione dalla pulizia automatica: <b>${persist?"attiva":"non concessa dal browser"}</b></p><p>Uso offline: <b>${offOk?"pronto":"non ancora pronto"}</b></p><p class="dim">I dati restano in questo browser. Non ci sono account, sincronizzazione o invio di dati. Versione 1.3</p>${instE?'<button class="btn pri" data-a="installa" style="width:100%">Installa sul telefono</button>':matchMedia("(display-mode:standalone)").matches?"<p>App installata.</p>":""}</div>`];
 };
 SCHEDE.forEach(a=>V["area-"+a]=()=>vArea(a));
 let haPrec=false,ultima="",rotta="home";
@@ -331,9 +460,9 @@ function render(){
   const[t,h]=V[k]();const cambio=k!==ultima;
   $("#top").innerHTML=t;$("#main").innerHTML=h;
   if(cambio){ultima=k;const m=$("#main");m.classList.remove("go");void m.offsetWidth;m.classList.add("go");scrollTo(0,0)}
-  const on=k.startsWith("area-")?"home":k==="importa"?"altro":k;
+  const on=k.startsWith("area-")?"home":k==="importa"?"altro":k==="anno"?"settimana":k;
   $("#nav").innerHTML=[["home","Home","home"],["oggi","Oggi","oggi"],["settimana","Settimana","sett"],["percorso","Percorso","road"],["altro","Altro","altro"]].map(([a,b,c])=>`<a href="#${a}" ${a===on?'aria-current="page"':""}>${ic(c)}${b}</a>`).join("");
-  bars();appenaConf=false;
+  bars();if(appenaConf)$(`.way [data-id="${appenaConf}"]`)?.scrollIntoView({block:"center"});appenaConf=appenaF=null;
 }
 const arrivo=()=>{if($("#dlg").open)$("#dlg").close();filtro=20;render()};
 addEventListener("hashchange",arrivo);
@@ -360,14 +489,14 @@ function formAtt(a,nuovo){
   foglio(`<h3>${nuovo?"Nuova voce":"Modifica"}</h3>${campo("title","Titolo",a.title)}${scelta("kind","Tipo",[["indicativo","Attività, orario indicativo"],["fisso","Impegno, orario fisso"],["turno","Turno di lavoro, orario fisso"]],a.kind)}${campo("date","Giorno",a.date,"date")}<div class="two"><div>${campo("start","Dalle",a.start,"time")}</div><div>${campo("end","Alle",a.end,"time")}</div></div>${scelta("area","Area",areeO(["altro",...SCHEDE]),a.area==="lavoro"?"altro":a.area)}<label class="ck"><input type="checkbox" name="optional" ${a.optional?"checked":""}>Facoltativa</label>${fine("Salva")}`,f=>{
     if(!f.title)return"Scrivi un titolo.";if(!isDate(f.date))return"Scegli un giorno.";if(f.end&&!f.start)return"Inserisci anche l'orario di inizio.";
     const n={title:f.title,kind:f.kind,date:f.date,start:f.start,end:f.end,area:nuovo&&f.area==="altro"&&f.kind!=="turno"?areaDa(f.title):f.area,optional:!!f.optional};
-    if(!nuovo&&a.status&&n.kind==="turno")return"Prima togli lo stato: i turni non si segnano.";
+    if(!nuovo&&a.status&&a.status!=="fatta"&&n.kind==="turno")return"Prima togli lo stato: un turno può essere solo confermato.";
     if(!nuovo&&a.status==="spostata"&&n.date!==a.date)return"Prima togli lo stato: questa voce è già stata spostata.";
     cambia(nuovo?"Voce aggiunta":"Voce modificata",s=>{if(nuovo)s.acts.push(nuova(n));else Object.assign(s.acts.find(x=>x.id===a.id),n,{edited:true})});
   });
 }
 function segnaFatta(a){
-  if(a.area!=="tedesco")return cambia(`${a.title}: fatta`,()=>{const x=act(a.id);x.status="fatta";x.minutes=null});
-  foglio(`<h3>Quanto hai studiato davvero?</h3><p class="sm dim">${a.start?`L'orario indicativo era ${orario(a)}. Scrivi il tempo reale, anche se diverso.`:"Scrivi il tempo reale."}</p>${campo("min","Minuti",a.minutes??"","number",'inputmode="numeric" min="1" max="1440"')}<p class="xs dim">Se lo lasci vuoto, l'attività risulta svolta ma non aggiunge tempo.</p>${fine("Segna come fatta")}`,f=>{const m=minuti(f.min);if(Number.isNaN(m))return"Scrivi un numero di minuti tra 1 e 1440.";cambia(`${a.title}: fatta`,()=>{const x=act(a.id);x.status="fatta";x.minutes=m})});
+  if(a.area!=="tedesco"){appenaF=a.id;return cambia(`${a.title}: ${fattaT(a).toLowerCase()}`,()=>{const x=act(a.id);x.status="fatta";x.minutes=null})}
+  foglio(`<h3>Quanto hai studiato davvero?</h3><p class="sm dim">${a.start?`L'orario indicativo era ${orario(a)}. Scrivi il tempo reale, anche se diverso.`:"Scrivi il tempo reale."}</p>${campo("min","Minuti",a.minutes??"","number",'inputmode="numeric" min="1" max="1440"')}<p class="xs dim">Se lo lasci vuoto, l'attività risulta svolta ma non aggiunge tempo.</p>${fine("Segna come fatta")}`,f=>{const m=minuti(f.min);if(Number.isNaN(m))return"Scrivi un numero di minuti tra 1 e 1440.";appenaF=a.id;cambia(`${a.title}: fatta`,()=>{const x=act(a.id);x.status="fatta";x.minutes=m})});
 }
 function formSposta(a){
   foglio(`<h3>Sposta ${esc(a.title)}</h3>${campo("date","Nuovo giorno",addD(a.date<today()?today():a.date,1),"date")}<div class="two"><div>${campo("start","Circa dalle",a.start,"time")}</div><div>${campo("end","Alle",a.end,"time")}</div></div><p class="xs dim">Puoi cambiare o svuotare l'orario.</p>${fine("Sposta")}`,f=>{
@@ -383,7 +512,7 @@ function formGoal(g,nuovo){
     cambia(nuovo?"Traguardo aggiunto alla strada":"Traguardo modificato",s=>{if(nuovo)s.goals.push({id:uid(),status:"attivo",doneOn:null,...n});else Object.assign(goal(g.id),n)})});
 }
 function formConf(g){
-  foglio(`<h3>Hai raggiunto questo risultato?</h3><p>${esc(g.title)}</p>${campo("d","Data del risultato",g.doneOn||today(),"date",`max="${today()}"`)}${fine("Conferma risultato")}`,f=>{if(!isDate(f.d)||f.d>today())return"Scegli una data non futura.";appenaConf=g.status!=="raggiunto";cambia("Risultato confermato",()=>{const x=goal(g.id);x.status="raggiunto";x.doneOn=f.d})});
+  foglio(`<h3>Hai raggiunto questo risultato?</h3><p>${esc(g.title)}</p>${campo("d","Data del risultato",g.doneOn||today(),"date",`max="${today()}"`)}${fine("Conferma risultato")}`,f=>{if(!isDate(f.d)||f.d>today())return"Scegli una data non futura.";appenaConf=g.status!=="raggiunto"?g.id:null;cambia("Risultato confermato",()=>{const x=goal(g.id);x.status="raggiunto";x.doneOn=f.d})});
 }
 
 /* ---------- importazione ---------- */
@@ -483,7 +612,7 @@ function esporta(){
   a.href=u;a.download=`percorso-backup-${iso(n)}-${p2(n.getHours())}${p2(n.getMinutes())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);
   R.backup=quando;salva();if(ultima==="altro")render();toast("Backup esportato: controlla che sia nei Download");
 }
-const conta=d=>`${d.acts.filter(a=>!a.deleted).length} voci in agenda<br>${d.acts.filter(a=>!a.deleted&&a.status==="fatta").length} attività svolte<br>${d.goals.length} traguardi, ${d.goals.filter(g=>g.status==="raggiunto").length} confermati<br>${d.tests.length} test`;
+const conta=d=>`${d.acts.filter(a=>!a.deleted).length} voci in agenda<br>${d.acts.filter(a=>!a.deleted&&a.status==="fatta").length} voci segnate come svolte<br>${d.goals.length} traguardi, ${d.goals.filter(g=>g.status==="raggiunto").length} confermati<br>${d.tests.length} test`;
 function file(acc,fn){const i=document.createElement("input");i.type="file";i.accept=acc;i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>2e7)return toast("Il file è troppo grande");try{fn(await f.text(),f.name)}catch{toast("Non riesco a leggere il file")}};i.click()}
 function chiediRipr(t){
   let d,q;try{const j=JSON.parse(t);if(j.app!==APP)throw Error("non è un backup di questa app");q=j.esportato;d=pulisci(j.dati)}catch(e){return foglio(`<h3>Non posso ripristinare questo file</h3><p>${esc(e instanceof SyntaxError?"Il file è danneggiato o non è un backup.":cap(e.message)+".")}</p><p class="dim sm">I tuoi dati non sono cambiati.</p><div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)}
@@ -518,10 +647,16 @@ const X={
   giorno(b){giorno=addD(giorno||today(),+b.n);if(giorno===today())giorno=null;render()},
   vaiOggi(){giorno=null;render()},vaiGiorno(b){giorno=b.d===today()?null:b.d;vai("oggi")},
   scegliGiorno(){foglio(`<h3>Vai a un giorno</h3>${campo("d","Giorno",giorno||today(),"date")}${fine("Vai")}`,f=>{if(!isDate(f.d))return"Scegli un giorno.";giorno=f.d===today()?null:f.d;render()})},
+  anno(b){anno=(anno||+today().slice(0,4))+ +b.n;render()},
+  sett1(b){foglioSett(b.k)},
+  sett1F(b){const a=act(b.id);if(a.status!=="fatta"&&a.area==="tedesco"&&a.kind==="indicativo")return segnaFatta(a);const f=a.status==="fatta",y=$("#dlg").scrollTop,id=f?null:a.id;if(!f)appenaF=a.id;cambia(f?`${a.title}: stato tolto`:`${a.title}: ${fattaT(a).toLowerCase()}`,()=>{const x=act(b.id);x.status=f?null:"fatta";x.minutes=null});appenaF=id;foglioSett(b.k);appenaF=null;$("#dlg").scrollTop=y},
+  mese(b){const t=today();foglioMese(+b.y,+b.m,t.slice(0,7)===b.y+"-"+p2(+b.m+1)?t:null)},
+  avanti(){avanti=!avanti},
+  meseG(b){const y=$("#dlg").scrollTop;foglioMese(+b.y,+b.m,b.d);$("#dlg").scrollTop=y},
   sett(b){sett+=+b.n;render()},sett0(){sett=0;render()},altreSto(){filtro+=30;render()},
   aggiungi(b){formAtt(nuova({date:b.d}),true)},
-  apri(b){const a=act(b.id);if(!a)return;const seg=a.kind!=="turno",reg=a.src==="registro";
-    foglio(`<h3>${esc(a.title)}</h3><p class="sm dim">${longD(a.date)}${orarioC(a)&&!reg?" · "+esc(orarioC(a)):""}${statoT(a)?"<br>"+esc(statoT(a)):""}</p>${seg&&!reg?`<div class="row">${a.status!=="spostata"?`<button type="button" class="btn ${a.status?"":"pri"}" data-a="fatta" data-id="${a.id}">${a.status==="fatta"?(a.area==="tedesco"?"Correggi durata":"Fatta ✓"):"Fatta"}</button>${a.status!=="saltata"?`<button type="button" class="btn" data-a="saltata" data-id="${a.id}">Saltata</button>`:""}<button type="button" class="btn" data-a="sposta" data-id="${a.id}">Sposta</button>`:""}</div>${a.status?`<div class="row"><button type="button" class="btn" data-a="togli" data-id="${a.id}">${a.status==="spostata"?"Annulla lo spostamento":"Togli lo stato"}</button></div>`:""}`:""}<div class="row">${reg?`<button type="button" class="btn" data-a="modReg" data-id="${a.id}">Modifica</button>`:`<button type="button" class="btn" data-a="modifica" data-id="${a.id}">Modifica</button>`}<button type="button" class="btn bad" data-a="elimina" data-id="${a.id}">Elimina</button></div><div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)},
+  apri(b){const a=act(b.id);if(!a)return;const seg=a.kind!=="turno",tu=daTurno(a),reg=a.src==="registro";
+    foglio(`<h3>${esc(a.title)}</h3><p class="sm dim">${longD(a.date)}${orarioC(a)&&!reg?" · "+esc(orarioC(a)):""}${statoT(a)?"<br>"+esc(statoT(a)):""}</p>${tu?a.status?`<div class="row"><button type="button" class="btn" data-a="togli" data-id="${a.id}">Togli la conferma</button></div>`:a.date<=today()?`<div class="row"><button type="button" class="btn pri" data-a="fatta" data-id="${a.id}">Turno svolto</button></div>`:`<p class="sm dim">Potrai confermarlo dal giorno in cui inizia.</p>`:""}${seg&&!reg?`<div class="row">${a.status!=="spostata"?`<button type="button" class="btn ${a.status?"":"pri"}" data-a="fatta" data-id="${a.id}">${a.status==="fatta"?(a.area==="tedesco"?"Correggi durata":fattaT(a)+" ✓"):fattaT(a)}</button>${a.status!=="saltata"?`<button type="button" class="btn" data-a="saltata" data-id="${a.id}">Saltata</button>`:""}<button type="button" class="btn" data-a="sposta" data-id="${a.id}">Sposta</button>`:""}</div>${a.status?`<div class="row"><button type="button" class="btn" data-a="togli" data-id="${a.id}">${a.status==="spostata"?"Annulla lo spostamento":"Togli lo stato"}</button></div>`:""}`:""}<div class="row">${reg?`<button type="button" class="btn" data-a="modReg" data-id="${a.id}">Modifica</button>`:`<button type="button" class="btn" data-a="modifica" data-id="${a.id}">Modifica</button>`}<button type="button" class="btn bad" data-a="elimina" data-id="${a.id}">Elimina</button></div><div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)},
   fatta(b){const a=act(b.id);if(a.area!=="tedesco"){$("#dlg").open&&$("#dlg").close();if(a.status==="fatta")return}segnaFatta(a)},
   saltata(b){$("#dlg").open&&$("#dlg").close();const a=act(b.id);cambia(`${a.title}: saltata`,()=>{const x=act(b.id);x.status="saltata";x.minutes=null})},
   sposta(b){formSposta(act(b.id))},
@@ -560,7 +695,7 @@ function formReg(a,nuovo){
     if(!f.title)return"Scrivi l'attività.";if(!isDate(f.date)||f.date>today())return"Scegli un giorno non futuro.";const m=te?minuti(f.min):null;if(Number.isNaN(m)||(te&&m==null))return"Scrivi i minuti, tra 1 e 1440.";
     cambia("Registrazione salvata",s=>{if(nuovo)s.acts.push({...a,title:f.title,date:f.date,minutes:m});else Object.assign(act(a.id),{title:f.title,date:f.date,minutes:m})})});
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&X[b.dataset.a]){if(b.tagName==="BUTTON"&&b.type==="submit"&&b.closest("form"))e.preventDefault();X[b.dataset.a](b.dataset)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&X[b.dataset.a]){if(b.tagName==="BUTTON"&&b.type==="submit"&&b.closest("form"))e.preventDefault();X[b.dataset.a](b.dataset,e)}});
 document.addEventListener("input",e=>{if(e.target.id==="imp"){testoImp=e.target.value;impL=null;$("#impRis").innerHTML=""}});
 
 /* ---------- avvio ---------- */
