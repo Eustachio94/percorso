@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il mio percorso</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Figtree;src:url(font.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bg:#101827;--card:#1b2638;--fill:#2b3b58;--line:#34445f;--ink:#eef2f8;--dim:#a9b6ca;--gold:#f4c26b;--tedesco:#7cc4f5;--dfa:#c3a6f7;--digitale:#69d2b3;--palestra:#f59a85;--lavoro:#f4c26b;--altro:#a9b6ca}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;padding-bottom:76px;overflow-wrap:anywhere}
+main,.top{max-width:640px;margin:auto;padding:0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:6px;min-height:54px}
+h1{font-size:22px;line-height:1.15;font-weight:600;margin:0}h2{font-size:16px;font-weight:600;margin:20px 0 8px}h3{font-size:16px;font-weight:600;margin:0}p{margin:6px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:500}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
+.btn.bad{color:#ffaba0;border-color:#7a4540}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>.btn{flex:1 1 90px}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;flex:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
+.dim{color:var(--dim)}.sm{font-size:14px}.xs{font-size:13px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;display:block;width:100%}
+.stack>*+*{margin-top:8px}
+.demo{position:sticky;top:0;z-index:5;background:var(--gold);color:#1a1405;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 14px;font-size:14px}.demo .btn{border-color:#1a1405;padding:4px 10px;min-height:38px;margin:4px 0;flex:none}
+.warn{background:#4a2a28;color:#ffd9d3;padding:10px 14px;font-size:14px}
+.nav{position:fixed;inset:auto 0 0;background:#0c1320;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:4;padding-bottom:env(safe-area-inset-bottom)}
+.nav a{flex:1;max-width:120px;min-height:58px;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--dim);text-decoration:none;font-size:12.5px}
+.nav a[aria-current]{color:var(--gold);font-weight:600}
+.road{padding:10px 12px 8px}.road svg.r{display:block;width:100%;height:auto;max-height:130px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.areas .card{padding:10px 12px;text-decoration:none;color:inherit;line-height:1.3}
+.big{font-size:18px;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;border-radius:12px;padding:8px 12px;min-height:52px;width:100%}
+.a.fix{background:var(--fill)}.a.fix .t{font-weight:600}
+.a.ind{border:1px dashed #50617f}
+.a .t{font-size:14px;line-height:1.25;white-space:nowrap}.a.ind .t{color:var(--dim)}
+.tr{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;width:100%;min-height:32px;align-items:center;padding:2px 12px;font-size:14px;color:var(--dim)}
+.a .bt{grid-column:1/-1}
+.a.off .n{color:var(--dim);text-decoration:line-through}
+.st{font-size:13px}.st.fatta{color:#7fdcae}.st.saltata,.st.spostata{color:var(--dim)}
+.chk{width:44px;height:44px;margin:-6px -8px -6px 0;display:grid;place-items:center}.chk span{width:26px;height:26px;border:2px solid #60718f;border-radius:50%;display:grid;place-items:center}.chk .y{background:#7fdcae;border-color:#7fdcae;color:#0c1f17}
+.day{border-top:1px solid var(--line);padding:10px 0}.day .hd{display:flex;justify-content:space-between;align-items:center;min-height:44px;width:100%;font-weight:600}
+.day.now .hd{color:var(--gold)}
+.ln{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:14px;padding:5px 0;width:100%;min-height:32px;align-items:center}
+.way{position:relative;padding:0;margin:0;list-style:none}.way svg.w{position:absolute;left:0;top:0;width:100px}
+.way li{height:116px;padding-left:108px;display:flex;align-items:center;position:relative}
+.way .g{width:100%;padding:8px 0}.way .cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.25}
+dialog{border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);width:100%;max-width:560px;margin:auto auto 0;padding:18px 16px 22px;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#060a12b3}
+label{display:block;font-size:14px;color:var(--dim);margin-top:12px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px}label.ck input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--gold);flex:none}
+input,select,textarea{width:100%;min-height:46px;background:#101827;color:var(--ink);border:1px solid #50617f;border-radius:10px;padding:8px 10px;margin-top:4px;font-size:16px}
+textarea{min-height:170px;font:14px/1.5 ui-monospace,monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#ffaba0;font-size:14px;min-height:20px;margin-top:8px}
+dialog .row{margin-top:14px}
+#toast{position:fixed;left:12px;right:12px;bottom:74px;max-width:520px;margin:auto;background:#eef2f8;color:#101827;border-radius:12px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:9;font-size:15px;min-height:48px}
+#toast[hidden]{display:none}#toast button{font-weight:700;min-height:44px;padding:0 6px;color:#6b4300}
+pre{white-space:pre-wrap;background:#101827;border-radius:10px;padding:10px;font-size:13px;margin:8px 0}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}main.go{animation:in .22s ease-out}
+@keyframes draw{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}.draw{stroke-dasharray:var(--l);animation:draw 1.1s ease-out}
+dialog[open]{animation:in .18s ease-out}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bars"></div>
+<header class="top" id="top"></header>
+<main id="main" tabindex="-1" style="outline:0"><p class="dim">Apro l'agenda…</p></main>
+<nav class="nav" id="nav" aria-label="Sezioni"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+/* ---------- utilità ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const p2=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const toD=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c,12)};
+const addD=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+const monday=s=>addD(s,-((toD(s).getDay()+6)%7));
+const fmt=(s,o)=>new Intl.DateTimeFormat("it-IT",o).format(toD(s));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const longD=s=>cap(fmt(s,{weekday:"long",day:"numeric",month:"long"}));
+const shortD=s=>cap(fmt(s,{weekday:"short",day:"numeric",month:"short"}));
+const fullD=s=>fmt(s,{day:"numeric",month:"long",year:"numeric"});
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const whenT=w=>!w?"data da scegliere":w.length===4?w:MESI[+w.slice(5)-1]+" "+w.slice(0,4);
+const whenS=w=>!w?"–":w.length===4?w:MESI[+w.slice(5)-1].slice(0,3)+" "+w.slice(2,4);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(h+" h"+(r?" "+r+" min":"")):r+" min"};
+const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&iso(toD(s))===s;
+const isTime=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const isWhen=s=>/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(s);
+const P={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',oggi:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',sett:'<path d="M4 6h16M4 12h16M4 18h16"/>',road:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 000-7H8a3.5 3.5 0 010-7h8"/>',altro:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',ok:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.500 11V8a3.500 3.500 0 017 0v3"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const AREE={tedesco:"Tedesco",dfa:"DFA",digitale:"Digitale",palestra:"Palestra",lavoro:"Nuovo lavoro",altro:"Altro"};
+const SCHEDE=["tedesco","dfa","digitale","palestra"];
+const dot=a=>`<span class="dot" style="--c:var(--${AREE[a]?a:"altro"})"></span>`;
+function areaDa(t){t=norm(t);if(/palestra|allenament|fitness/.test(t))return"palestra";if(/tedesco|deutsch/.test(t))return"tedesco";if(/\bdfa\b/.test(t))return"dfa";if(/digital|power ?bi/.test(t))return"digitale";return"altro"}
+
+/* ---------- dati ---------- */
+const APP="il-mio-percorso",VER=1;
+const vuoto=()=>({v:VER,acts:[],goals:[],tests:[],prova:null,progetto:"",tappe:[],palestraSett:null,backup:null});
+const ANTEPRIMA=!/^https?:$/.test(location.protocol)||window.top!==window.self;
+let R=vuoto(),D=null,db=null,errSalva="",persist=null,chan=null;
+const demo=()=>D!==null;
+const S=()=>D||R;
+const openDB=()=>new Promise((ok,no)=>{const q=indexedDB.open(APP,1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);q.onblocked=()=>no(Error("bloccato"))});
+const dbGet=k=>new Promise((ok,no)=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const dbPut=o=>new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");for(const k in o)t.objectStore("kv").put(o[k],k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)});
+async function salva(extra){
+  if(demo()||ANTEPRIMA)return true;
+  if(!db)return false;
+  try{await dbPut({stato:R,...extra});if(errSalva){errSalva="";bars()}chan?.postMessage("x");return true}
+  catch(e){errSalva="Salvataggio non riuscito: l'ultima modifica può andare persa. Fai subito un backup da Altro.";bars();return false}
+}
+/* controlla un oggetto e ne tiene solo i campi noti; usato per dati salvati e backup */
+function pulisci(d){
+  const no=m=>{throw Error(m)};
+  if(!d||typeof d!=="object")no("il contenuto non è leggibile");
+  if(!Number.isInteger(d.v)||d.v>VER)no("il backup viene da una versione più recente dell'app");
+  const arr=(x,n)=>Array.isArray(x)?x:no("manca la sezione "+n);
+  const str=(x,m=400)=>x==null?"":typeof x==="string"&&x.length<=m?x:no("c'è un testo non valido");
+  const id=x=>/^[\w-]{1,40}$/.test(x)?x:no("c'è un identificativo non valido");
+  const oid=x=>x==null?null:id(x);
+  const dt=x=>typeof x==="string"&&isDate(x)?x:no("c'è una data non valida");
+  const tm=x=>!x?"":isTime(x)?x:no("c'è un orario non valido");
+  const wh=x=>!x?"":isWhen(x)?x:no("c'è un periodo non valido");
+  const one=(x,l)=>l.includes(x)?x:no("c'è un valore non riconosciuto: "+str(x,60));
+  const num=x=>x==null?null:Number.isFinite(x)&&x>=0&&x<1e5?x:no("c'è un numero non valido");
+  const K=["turno","fisso","indicativo"],A=Object.keys(AREE);
+  const o=vuoto();
+  o.acts=arr(d.acts,"attività").map(a=>({id:id(a.id),date:dt(a.date),kind:one(a.kind,K),start:tm(a.start),end:tm(a.end),title:str(a.title),area:one(a.area,A),optional:!!a.optional,status:a.status==null?null:one(a.status,["fatta","saltata","spostata"]),minutes:num(a.minutes),movedTo:oid(a.movedTo),movedFrom:oid(a.movedFrom),src:one(a.src,["import","manuale","spostata","registro"]),orig:a.orig?{date:dt(a.orig.date),kind:one(a.orig.kind,K),title:str(a.orig.title),start:tm(a.orig.start),end:tm(a.orig.end)}:null,edited:!!a.edited,deleted:!!a.deleted}));
+  o.goals=arr(d.goals,"traguardi").map(g=>({id:id(g.id),area:one(g.area,A),title:str(g.title),when:wh(g.when),from:wh(g.from),note:str(g.note,2000),status:one(g.status,["proposta","attivo","raggiunto"]),doneOn:g.doneOn?dt(g.doneOn):null}));
+  o.tests=arr(d.tests,"test").map(t=>({id:id(t.id),date:dt(t.date),name:str(t.name),result:str(t.result),note:str(t.note,2000)}));
+  o.tappe=arr(d.tappe,"tappe").map(t=>({id:id(t.id),text:str(t.text),done:!!t.done}));
+  o.prova=d.prova?{title:str(d.prova.title),date:d.prova.date?dt(d.prova.date):""}:null;
+  o.progetto=str(d.progetto);o.palestraSett=num(d.palestraSett);o.backup=str(d.backup,40)||null;
+  const ids=[...o.acts,...o.goals,...o.tests,...o.tappe].map(x=>x.id);
+  if(new Set(ids).size!==ids.length)no("ci sono voci ripetute");
+  return o;
+}
+let T=0;
+function toast(m,undo){clearTimeout(T);const t=$("#toast");t.innerHTML=`<span>${esc(m)}</span>`;if(undo){const b=document.createElement("button");b.textContent="Annulla";b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;T=setTimeout(()=>t.hidden=true,undo?8000:4000)}
+/* ogni modifica passa da qui: salva e permette di annullare */
+function cambia(msg,fn){
+  const prima=structuredClone(S());fn(S());salva();render();
+  toast(msg,()=>{if(demo())D=prima;else R=prima;salva();render();toast("Annullato")});
+}
+const vive=()=>S().acts.filter(a=>!a.deleted);
+const act=id=>S().acts.find(a=>a.id===id);
+const goal=id=>S().goals.find(g=>g.id===id);
+const oraO=a=>a.start||(a.kind==="turno"?"":"99");
+const ord=(a,b)=>oraO(a).localeCompare(oraO(b))||a.title.localeCompare(b.title);
+const delGiorno=d=>vive().filter(a=>a.date===d&&a.src!=="registro").sort(ord);
+const nuova=o=>({id:uid(),date:today(),kind:"indicativo",start:"",end:"",title:"",area:"altro",optional:false,status:null,minutes:null,movedTo:null,movedFrom:null,src:"manuale",orig:null,edited:false,deleted:false,...o});
+const orario=a=>!a.start?"":a.start+(a.end?"–"+a.end:"");
+const orarioC=a=>!a.start?(a.kind==="indicativo"?"senza orario":""):(a.kind==="indicativo"?"circa ":"")+orario(a)+(a.end&&a.end<a.start?" (giorno dopo)":"");
+
+/* ---------- traguardi ---------- */
+const meseOra=()=>today().slice(0,7);
+const daQuando=g=>g.area==="lavoro"?(g.from&&g.from>="2029"?g.from:"2029-07"):g.from;
+const bloccato=g=>g.status!=="raggiunto"&&!!daQuando(g)&&daQuando(g)>meseOra();
+function strada(){
+  const g=S().goals.filter(x=>x.status!=="proposta"),k=x=>(x.when||"9999");
+  const f=g.filter(x=>x.status==="raggiunto").sort((a,b)=>(a.doneOn||"").localeCompare(b.doneOn||""));
+  const r=g.filter(x=>x.status==="attivo").sort((a,b)=>bloccato(a)-bloccato(b)||k(a).localeCompare(k(b)));
+  return{tutti:[...f,...r],fatti:f.length,prossimo:r.find(x=>!bloccato(x)),proposte:S().goals.filter(x=>x.status==="proposta")};
+}
+let appenaConf=false;
+function curva(pt,vert){let d=`M${pt[0][0]} ${pt[0][1]}`;for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[x,y]=pt[i];d+=vert?`C${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y}`:`C${(a+x)/2} ${b} ${(a+x)/2} ${y} ${x} ${y}`}return d}
+function tappaSvg(g,x,y,pros,r=9){
+  if(g.status==="raggiunto")return`<circle cx="${x}" cy="${y}" r="${r}" fill="#f4c26b"/><path d="M${x-4} ${y}l3 3.500 5.500-6.500" fill="none" stroke="#101827" stroke-width="2.200" stroke-linecap="round"/>`;
+  if(bloccato(g))return`<circle cx="${x}" cy="${y}" r="${r}" fill="#101827" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="3 3"/><rect x="${x-3.5}" y="${y-1}" width="7" height="5" rx="1" fill="#a9b6ca"/><path d="M${x-2} ${y-1}v-1.500a2 2 0 014 0v1.500" fill="none" stroke="#a9b6ca" stroke-width="1.200"/>`;
+  return`<circle cx="${x}" cy="${y}" r="${r}" fill="#101827" stroke="${pros?"#f4c26b":"#7f8fa9"}" stroke-width="${pros?3:2}"/>`;
+}
+function stradaMini(){
+  const s=strada();
+  if(!s.tutti.length)return`<svg class="r" viewBox="0 0 360 60" aria-hidden="true"><path d="${curva([[14,42],[120,18],[230,42],[346,18]])}" fill="none" stroke="#2c3a52" stroke-width="14" stroke-linecap="round"/><path d="${curva([[14,42],[120,18],[230,42],[346,18]])}" fill="none" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="6 7"/></svg>`;
+  const da=Math.max(0,Math.min(s.fatti-2,s.tutti.length-7)),v=s.tutti.slice(da,da+7),n=v.length;
+  const pt=[[12,46],...v.map((_,i)=>[n===1?300:52+i*(284/(n-1)),i%2?56:28])];
+  const f=Math.max(0,s.fatti-da),L=len(pt.slice(0,f+1));
+  return`<svg class="r" viewBox="0 0 360 84" role="img" aria-label="Strada: ${s.fatti} risultati confermati${s.prossimo?", prossima tappa "+esc(s.prossimo.title):""}">
+  <path d="${curva(pt)}" fill="none" stroke="#2c3a52" stroke-width="14" stroke-linecap="round"/><path d="${curva(pt)}" fill="none" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="6 7"/>
+  ${f?`<path class="${appenaConf?"draw":""}" style="--l:${L}" d="${curva(pt.slice(0,f+1))}" fill="none" stroke="#f4c26b" stroke-width="5" stroke-linecap="round"/>`:""}
+  ${v.map((g,i)=>{const[x,y]=pt[i+1];return tappaSvg(g,x,y,g===s.prossimo)+`<text x="${x}" y="${i%2?y+24:y-15}" text-anchor="middle" font-size="12" fill="${g===s.prossimo?"#f4c26b":"#a9b6ca"}">${esc(g.status==="raggiunto"?"fatto":whenS(g.when))}</text>`}).join("")}</svg>`;
+}
+function len(pt){let t=0;for(let i=1;i<pt.length;i++)t+=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1])*1.15;return Math.ceil(t)}
+
+/* ---------- contatori ---------- */
+function cTedesco(){const f=vive().filter(a=>a.area==="tedesco"&&a.status==="fatta"),m=meseOra(),t=l=>l.reduce((s,a)=>s+(a.minutes||0),0);const te=[...S().tests].sort((a,b)=>b.date.localeCompare(a.date));return{tot:t(f),mese:t(f.filter(a=>a.date.startsWith(m))),senza:f.filter(a=>a.minutes==null).length,test:te}}
+function cPalestra(da,a){const l=vive().filter(x=>x.area==="palestra"&&x.date>=da&&x.date<=a),pr=l.filter(x=>x.src!=="registro"&&!x.optional&&x.status!=="spostata"),f=l.filter(x=>x.status==="fatta").length,n=pr.filter(x=>x.status==="fatta").length;return{prog:pr.length,fatte:n,extra:f-n}}
+const palMese=()=>cPalestra(meseOra()+"-01",meseOra()+"-31");
+const palSett=()=>{const l=monday(today());return cPalestra(l,addD(l,6))};
+
+/* ---------- pezzi di schermata ---------- */
+const ST={fatta:"Fatta",saltata:"Saltata",spostata:"Spostata"};
+function statoT(a){
+  if(!a.status)return a.movedFrom&&act(a.movedFrom)?`Spostata da ${shortD(act(a.movedFrom).date)}`:"";
+  if(a.status==="spostata"){const t=act(a.movedTo);return t&&!t.deleted?"Spostata a "+shortD(t.date):"Spostata"}
+  return ST[a.status]+(a.status==="fatta"&&a.minutes!=null?" · "+hm(a.minutes):"");
+}
+const segnabile=a=>a.kind==="indicativo";
+const tragitto=a=>a.kind==="indicativo"&&/^tragitto\b/i.test(a.title);
+function riga(a,pieno){
+  if(tragitto(a)&&!a.status)return`<button class="tr" data-a="apri" data-id="${a.id}"><span>${a.start?"ca. "+orario(a):"senza orario"}</span><span>${esc(a.title)}</span></button>`;
+  const c=(a.kind==="indicativo"?"ind":"fix")+(a.status==="saltata"||a.status==="spostata"?" off":"");
+  const t=a.start?(a.kind==="indicativo"?"circa<br>":"")+a.start+(a.end?(a.kind==="indicativo"?"–":"<br>")+a.end:""):a.kind==="indicativo"?"senza orario":"";
+  const st=statoT(a);
+  const sub=[a.kind!=="indicativo"&&a.end&&a.end<a.start?"Finisce "+shortD(addD(a.date,1)).toLowerCase():"",a.kind==="turno"?ic("lock")+" Turno":a.kind==="fisso"?ic("lock")+" Orario fisso":"",a.optional?"Facoltativa":"",st?`<span class="st ${a.status||""}">${esc(st)}</span>`:""].filter(Boolean).reverse().join(" · ");
+  const body=`<button data-a="apri" data-id="${a.id}"><span class="n">${a.area!=="altro"?dot(a.area):""}${esc(a.title)}</span>${sub?`<br><span class="xs dim">${sub}</span>`:""}</button>`;
+  let dx="";
+  if(!pieno&&segnabile(a)&&a.status!=="saltata"&&a.status!=="spostata")dx=`<button class="chk" data-a="${a.status?"apri":"fatta"}" data-id="${a.id}" aria-label="${a.status?"Correggi":"Segna come fatta"}: ${esc(a.title)}"><span class="${a.status?"y":""}">${a.status?ic("ok"):""}</span></button>`;
+  if(pieno&&a.status)dx=`<button class="btn sm" data-a="apri" data-id="${a.id}">Correggi</button>`;
+  const bt=pieno&&segnabile(a)&&!a.status?`<div class="bt row"><button class="btn sm" data-a="fatta" data-id="${a.id}">Fatta</button><button class="btn sm" data-a="saltata" data-id="${a.id}">Saltata</button><button class="btn sm" data-a="sposta" data-id="${a.id}">Sposta</button></div>`:"";
+  return`<div class="a ${c}"><span class="t">${t}</span>${body}${dx}${bt}</div>`;
+}
+const daIeri=d=>delGiorno(addD(d,-1)).filter(a=>a.kind!=="indicativo"&&a.end&&a.end<a.start).map(a=>`<p class="sm dim">${ic("lock")} Fino alle ${a.end}: ${esc(a.title)}, iniziato ieri</p>`).join("");
+const indietro=(t,h="home")=>`<div style="display:flex;align-items:center;gap:4px;margin-left:-10px"><a class="ico" href="#${h}" aria-label="Indietro" style="color:inherit">${ic("l")}</a><h1>${t}</h1></div>`;
+
+/* ---------- viste ---------- */
+let giorno=null,sett=0,testoImp="",filtro=20;
+const V={};
+V.home=()=>{
+  const s=strada(),l=delGiorno(today()),n=(()=>{let k=0,i=0;for(;i<l.length;i++)if(!tragitto(l[i])&&++k>5)break;return i})(),t=cTedesco(),g=palMese(),pr=S().tappe.find(x=>!x.done),df=S().goals.filter(x=>x.area==="dfa"&&x.status==="raggiunto").length,p=S().prova;
+  const top=`<div><h1>Il mio percorso</h1><span class="sm dim">${longD(today())}</span></div>`;
+  let h=`<section class="card road"><a href="#percorso" style="color:inherit;text-decoration:none;display:block">${stradaMini()}<div class="sm" style="margin-top:4px">${s.prossimo?`<span style="color:var(--gold)">Prossima tappa:</span> ${esc(s.prossimo.title)}`:s.tutti.length?"Nessuna tappa aperta in questo momento":"La strada parte quando attivi il primo traguardo"}</div><div class="xs dim">${s.fatti} ${s.fatti===1?"risultato confermato":"risultati confermati"}${s.proposte.length?` · <b style="color:var(--gold)">${s.proposte.length} da valutare</b>`:""}</div></a></section>
+  <section class="areas" aria-label="Aree">
+  <a class="card" href="#area-tedesco"><span class="sm">${dot("tedesco")}Tedesco</span><div class="big">${hm(t.mese)}</div><div class="xs dim">studiati questo mese<br>${t.test[0]?"Test: "+esc(t.test[0].result):"Nessun test registrato"}</div></a>
+  <a class="card" href="#area-dfa"><span class="sm">${dot("dfa")}DFA</span><div class="big">${df} ${df===1?"traguardo":"traguardi"}</div><div class="xs dim">${df===1?"completato":"completati"}<br>${p?"Prova: "+esc(p.title)+(p.date?", "+fmt(p.date,{day:"numeric",month:"short"}):""):"Prossima prova da inserire"}</div></a>
+  <a class="card" href="#area-digitale"><span class="sm">${dot("digitale")}Digitale</span><div style="font-weight:600;margin:2px 0">${esc(S().progetto||"Progetto da scegliere")}</div><div class="xs dim">${pr?"Ora: "+esc(pr.text):"Prossima tappa da inserire"}</div></a>
+  <a class="card" href="#area-palestra"><span class="sm">${dot("palestra")}Palestra</span><div class="big">${g.prog?`${g.fatte} su ${g.prog}`:g.fatte+g.extra}</div><div class="xs dim">${g.prog?"sessioni programmate"+(g.extra?`, più ${g.extra} ${g.extra===1?"facoltativa":"facoltative"}`:""):"sessioni svolte"}<br>questo mese</div></a></section>
+  <h2 style="margin-top:14px">Oggi</h2><div class="stack">${daIeri(today())}${l.slice(0,n).map(a=>riga(a)).join("")}`;
+  if(l.length>n)h+=`<a class="btn" style="display:block;color:inherit;text-decoration:none" href="#oggi">Altre ${l.length-n}</a>`;
+  if(!l.length)h+=S().acts.length?`<p class="dim">Nessuna voce per oggi.</p>`:`<div class="card"><b>L'agenda è vuota</b><p class="sm dim">Importa il mese preparato nell'altra chat, oppure guarda l'app con dati dimostrativi.</p><div class="row"><a class="btn pri" style="text-decoration:none" href="#importa">Importa</a>${demo()?"":'<button class="btn" data-a="demo">Guarda la demo</button>'}</div></div>`;
+  return[top,h+"</div>"];
+};
+V.oggi=()=>{
+  const d=giorno||today(),l=delGiorno(d);
+  const top=`<button class="ico" data-a="giorno" data-n="-1" aria-label="Giorno prima">${ic("l")}</button><button data-a="scegliGiorno" style="text-align:center;min-height:44px"><h1 style="font-size:19px">${longD(d)}</h1><span class="xs dim">${d===today()?"Oggi":d.slice(0,4)} · cambia data</span></button><button class="ico" data-a="giorno" data-n="1" aria-label="Giorno dopo">${ic("r")}</button>`;
+  return[top,`<div class="stack">${daIeri(d)}${l.map(a=>riga(a,1)).join("")||'<p class="dim">Nessuna voce in questo giorno.</p>'}<div class="row"><button class="btn" data-a="aggiungi" data-d="${d}">${ic("plus")} Aggiungi</button>${d!==today()?'<button class="btn" data-a="vaiOggi">Torna a oggi</button>':""}</div>${l.some(a=>a.kind==="indicativo")?'<p class="xs dim">Gli orari con «circa» sono un riferimento. Lo stato cambia solo quando lo segni tu.</p>':""}</div>`];
+};
+V.settimana=()=>{
+  const l=addD(monday(today()),sett*7),f=addD(l,6);
+  const top=`<button class="ico" data-a="sett" data-n="-1" aria-label="Settimana prima">${ic("l")}</button><div style="text-align:center"><h1 style="font-size:19px">${fmt(l,{day:"numeric",month:"short"})} – ${fmt(f,{day:"numeric",month:"short",year:"numeric"})}</h1>${sett?'<button class="xs" data-a="sett0" style="color:var(--gold);min-height:32px">Questa settimana</button>':'<span class="xs dim">Questa settimana</span>'}</div><button class="ico" data-a="sett" data-n="1" aria-label="Settimana dopo">${ic("r")}</button>`;
+  let h="";
+  for(let i=0;i<7;i++){const d=addD(l,i),x=delGiorno(d);
+    h+=`<section class="day ${d===today()?"now":""}"><button class="hd" data-a="vaiGiorno" data-d="${d}"><span>${longD(d)}</span>${ic("r")}</button>${x.map(a=>`<button class="ln" data-a="apri" data-id="${a.id}"><span class="${a.kind==="indicativo"?"dim":""}" style="${a.kind==="indicativo"?"":"font-weight:600"}">${a.start?(a.kind==="indicativo"?"ca. ":"")+orario(a):"–"}</span><span>${a.kind!=="indicativo"?ic("lock")+" ":a.area!=="altro"?dot(a.area):""}<span style="${a.status==="saltata"||a.status==="spostata"?"text-decoration:line-through;color:var(--dim)":""}">${esc(a.title)}</span>${a.optional?' <span class="xs dim">facoltativa</span>':""}${statoT(a)?` <span class="st ${a.status||""}">${esc(statoT(a))}</span>`:""}</span></button>`).join("")||'<span class="sm dim">Nessuna voce</span>'}</section>`}
+  return[top,h];
+};
+V.percorso=()=>{
+  const s=strada(),H=116,n=s.tutti.length;
+  let h="";
+  if(s.proposte.length)h+=`<h2>Da valutare</h2><p class="sm dim">Non sono sulla strada finché non li attivi.</p>${s.proposte.length>1?`<button class="btn" data-a="gTutti" style="width:100%;margin-bottom:8px">Attiva tutti i ${s.proposte.length} traguardi</button>`:""}<div class="stack">${s.proposte.map(g=>`<div class="card"><span class="sm dim">${dot(g.area)}${AREE[g.area]} · ${whenT(g.when)}</span><div style="font-weight:600">${esc(g.title)}</div>${g.note?`<p class="sm dim">${esc(g.note)}</p>`:""}${bloccato(g)?`<p class="xs dim">${ic("lock")} Anche se lo attivi, resta chiuso fino a ${whenT(daQuando(g))}.</p>`:""}<div class="row" style="margin-top:8px"><button class="btn pri" data-a="gAttiva" data-id="${g.id}">Attiva</button><button class="btn" data-a="gMod" data-id="${g.id}">Modifica</button><button class="btn" data-a="gElim" data-id="${g.id}">Scarta</button></div></div>`).join("")}</div>`;
+  if(n){
+    const pt=[[50,4],...s.tutti.map((_,i)=>[i%2?72:28,24+i*H+H/2])],hh=24+n*H,L=len(pt.slice(0,s.fatti+1));
+    h+=`<h2>La strada</h2><ol class="way" style="padding-top:24px"><svg class="w" height="${hh}" viewBox="0 0 100 ${hh}" aria-hidden="true"><path d="${curva(pt,1)}" fill="none" stroke="#2c3a52" stroke-width="18" stroke-linecap="round"/><path d="${curva(pt,1)}" fill="none" stroke="#7f8fa9" stroke-width="1.500" stroke-dasharray="7 8"/>${s.fatti?`<path class="${appenaConf?"draw":""}" style="--l:${L}" d="${curva(pt.slice(0,s.fatti+1),1)}" fill="none" stroke="#f4c26b" stroke-width="6" stroke-linecap="round"/>`:""}${s.tutti.map((g,i)=>tappaSvg(g,pt[i+1][0],pt[i+1][1],g===s.prossimo,13)).join("")}</svg>${s.tutti.map(g=>`<li><button class="g" data-a="gApri" data-id="${g.id}"><span class="xs dim">${dot(g.area)}${AREE[g.area]} · ${whenT(g.when)}</span><span class="cl">${esc(g.title)}</span><span class="xs" style="color:${g.status==="raggiunto"||g===s.prossimo?"var(--gold)":"var(--dim)"}">${g.status==="raggiunto"?"Confermato"+(g.doneOn?" il "+fullD(g.doneOn):""):bloccato(g)?"Chiuso fino a "+whenT(daQuando(g)):g===s.prossimo?"Prossima tappa":"In programma"}</span></button></li>`).join("")}</ol>`;
+  }else if(!s.proposte.length)h+=`<div class="card"><b>Nessun traguardo</b><p class="sm dim">Importa i traguardi proposti o scrivine uno. Prima di attivarlo potrai modificarlo.</p><a class="btn" style="display:block;color:inherit;text-decoration:none" href="#importa">Importa</a></div>`;
+  h+=`<div class="row" style="margin-top:16px"><button class="btn" data-a="gNuovo">${ic("plus")} Nuovo traguardo</button></div><p class="xs dim">La strada avanza solo con i risultati che confermi. Le tappe non misurano quanto sei pronto a cambiare lavoro.</p>`;
+  return[`<h1>Percorso</h1>`,h];
+};
+function storico(ar){
+  const l=vive().filter(a=>a.area===ar&&a.status==="fatta").sort((a,b)=>b.date.localeCompare(a.date)||ord(b,a));
+  return`<h2>Attività svolte <span class="dim" style="font-weight:400">${l.length}</span></h2><p class="xs dim">Aggiornano contatori e storico, non la strada. Tocca una riga per correggerla.</p>${l.slice(0,filtro).map(a=>`<button class="ln" style="min-height:44px;border-top:1px solid var(--line)" data-a="apri" data-id="${a.id}"><span class="dim">${fmt(a.date,{day:"numeric",month:"short",year:"2-digit"})}</span><span>${esc(a.title)}${a.minutes!=null?` · ${hm(a.minutes)}`:ar==="tedesco"?' · <span class="dim">durata non indicata</span>':""}</span></button>`).join("")||'<p class="sm dim">Ancora nessuna.</p>'}${l.length>filtro?'<button class="btn" data-a="altreSto" style="width:100%">Mostra altre</button>':""}`;
+}
+function tragArea(ar){
+  const l=strada().tutti.filter(g=>g.area===ar);
+  return`<h2>Traguardi</h2>${l.map(g=>`<button class="card" style="margin-bottom:8px" data-a="gApri" data-id="${g.id}"><span class="xs dim">${whenT(g.when)}</span><div style="font-weight:600">${esc(g.title)}</div><span class="xs" style="color:${g.status==="raggiunto"?"var(--gold)":"var(--dim)"}">${g.status==="raggiunto"?"Confermato":bloccato(g)?"Chiuso fino a "+whenT(daQuando(g)):"Non ancora confermato"}</span></button>`).join("")||'<p class="sm dim">Nessun traguardo attivo in quest\'area.</p>'}<button class="btn" data-a="gNuovo" data-ar="${ar}" style="width:100%">${ic("plus")} Nuovo traguardo</button>`;
+}
+function vArea(ar){
+  let h="";
+  if(ar==="tedesco"){const t=cTedesco();
+    h=`<div class="card"><span class="sm dim">Tempo effettivamente studiato</span><div class="big" style="font-size:26px">${hm(t.mese)}</div><span class="sm dim">questo mese · ${hm(t.tot)} in totale${t.senza?`<br>${t.senza} ${t.senza===1?"attività svolta":"attività svolte"} senza durata, non ${t.senza===1?"conteggiata":"conteggiate"} nel tempo`:""}</span><button class="btn" data-a="registra" data-ar="tedesco" style="width:100%;margin-top:10px">${ic("plus")} Registra studio</button></div>
+    <h2>Risultati dei test</h2>${t.test.map(x=>`<button class="ln" style="min-height:44px;border-top:1px solid var(--line)" data-a="test" data-id="${x.id}"><span class="dim">${fmt(x.date,{day:"numeric",month:"short",year:"2-digit"})}</span><span>${esc(x.name)}: <b>${esc(x.result)}</b>${x.note?`<br><span class="xs dim">${esc(x.note)}</span>`:""}</span></button>`).join("")||'<p class="sm dim">Nessun test registrato.</p>'}<button class="btn" data-a="test" style="width:100%;margin-top:6px">${ic("plus")} Aggiungi test</button>`}
+  if(ar==="dfa"){const p=S().prova,l=S().goals.filter(x=>x.area==="dfa"&&x.status!=="proposta"),f=l.filter(x=>x.status==="raggiunto").length;
+    h=`<div class="card"><span class="sm dim">Traguardi completati</span><div class="big" style="font-size:26px">${f}</div><span class="sm dim">${l.length-f} ancora aperti</span></div><div class="card" style="margin-top:8px"><span class="sm dim">Prossima prova</span><div class="big">${p?esc(p.title):"Da inserire"}</div>${p?`<span class="sm dim">${p.date?longD(p.date)+" "+p.date.slice(0,4):"Data da definire"}</span>`:""}<button class="btn" data-a="prova" style="width:100%;margin-top:10px">${p?"Modifica prova":"Inserisci prova"}</button></div>`}
+  if(ar==="digitale"){const t=S().tappe,k=t.find(x=>!x.done);
+    h=`<div class="card"><span class="sm dim">Progetto attuale</span><div class="big">${esc(S().progetto||"Da scegliere")}</div><button class="btn" data-a="progetto" style="width:100%;margin-top:10px">${S().progetto?"Modifica progetto":"Inserisci progetto"}</button></div><h2>Tappe del progetto</h2>${t.map(x=>`<div style="display:flex;align-items:center;border-top:1px solid var(--line)"><button class="ico" data-a="tappaOk" data-id="${x.id}" aria-label="${x.done?"Riapri":"Completa"}: ${esc(x.text)}"><span class="chk" style="margin:0"><span class="${x.done?"y":""}">${x.done?ic("ok"):""}</span></span></button><button data-a="tappa" data-id="${x.id}" style="flex:1;min-height:48px;padding-left:8px"><span style="${x.done?"color:var(--dim)":""}">${esc(x.text)}</span>${x===k?'<br><span class="xs" style="color:var(--digitale)">Prossima tappa</span>':""}</button></div>`).join("")||'<p class="sm dim">Nessuna tappa.</p>'}<button class="btn" data-a="tappa" style="width:100%;margin-top:6px">${ic("plus")} Aggiungi tappa</button><p class="xs dim">Le tappe del progetto non fanno avanzare la strada.</p>`}
+  if(ar==="palestra"){const m=palMese(),w=palSett(),o=S().palestraSett,r=(t,c)=>`<div class="card"><span class="sm dim">${t}</span><div class="big" style="font-size:24px">${c.fatte} su ${c.prog}</div><span class="xs dim">programmate${c.extra?`<br>${c.extra} facoltative o extra`:""}</span></div>`;
+    h=`<div class="areas" style="margin:0">${r("Questa settimana",w)}${r("Questo mese",m)}</div><div class="card" style="margin-top:8px"><span class="sm dim">Obiettivo settimanale</span><div class="big">${o==null?"Non definito":o+(o===1?" sessione":" sessioni")}</div><div class="row" style="margin-top:10px"><button class="btn" data-a="obPal">${o==null?"Definisci":"Modifica"}</button><button class="btn" data-a="registra" data-ar="palestra">Registra sessione</button></div></div>`}
+  if(ar==="dfa"||ar==="digitale")h+=`<button class="btn" data-a="registra" data-ar="${ar}" style="width:100%;margin-top:8px">${ic("plus")} Registra attività svolta</button>`;
+  return[indietro(dot(ar)+AREE[ar]),h+tragArea(ar)+storico(ar)];
+}
+const RICH=`Trasforma l'agenda del mese in righe con questo formato, senza aggiungere altro testo:
+
+AGENDA AAAA-MM
+GG | turno | HH:MM-HH:MM | Nome del turno
+GG | fisso | HH:MM-HH:MM | Titolo
+GG | indicativo | HH:MM-HH:MM | Titolo | area | facoltativa
+
+Regole:
+- una riga per ogni voce; ometti l'orario se non c'è, senza inventarlo
+- "turno" per il lavoro, con gli orari effettivi di servizio; anche Libero (senza orario)
+- il tragitto va su righe separate, "indicativo", prima e dopo: Tragitto casa-lavoro, Tragitto lavoro-casa
+- "fisso" per lezioni DFA e appuntamenti confermati
+- "indicativo" per studio, palestra, svago e attività libere
+- area: tedesco, dfa, digitale o palestra; omettila negli altri casi
+- scrivi "facoltativa" solo se l'attività è facoltativa
+- una notte che finisce il mattino dopo resta nel giorno in cui inizia
+- non inserire dati fiscali, stipendiali o contrattuali`;
+V.importa=()=>[indietro("Importa","altro"),`<p class="sm dim">Incolla l'agenda del mese o un elenco di traguardi. Vedrai un'anteprima: nulla viene aggiunto prima della tua conferma.</p><label for="imp">Testo da importare</label><textarea id="imp" spellcheck="false" autocapitalize="off" placeholder="AGENDA 2027-01&#10;07 | turno | 14:00-22:00 | Pomeriggio">${esc(testoImp)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-a="impVedi">Mostra anteprima</button><button class="btn" data-a="impFile">Apri file di testo</button></div><div id="impRis" aria-live="polite"></div><details><summary>Richiesta da incollare nell'altra chat</summary><pre>${esc(RICH)}</pre><button class="btn" data-a="copiaR" style="width:100%">Copia richiesta</button></details>`];
+let instE=null,offOk=false;
+V.altro=()=>{
+  const b=S().backup;
+  return[`<h1>Altro</h1>`,`<h2 style="margin-top:4px">Agenda e traguardi</h2><div class="card"><b>Importa</b><p class="sm dim">Aggiunge il mese o i traguardi a ciò che hai già. Non cancella lo storico.</p><a class="btn" href="#importa" style="display:block;color:inherit;text-decoration:none">Importa mese o traguardi</a></div>
+  <h2>Backup</h2><div class="card">${demo()?'<p class="sm">Backup e ripristino non sono disponibili nella demo, così non si confondono con i tuoi dati.</p>':`<p class="sm dim" style="margin-top:0">Il backup contiene tutti i dati dell'app, in chiaro. ${b?"Ultima esportazione: "+new Date(b).toLocaleString("it-IT",{dateStyle:"medium",timeStyle:"short"}):"Nessuna esportazione finora."}</p><button class="btn pri" data-a="espo" style="width:100%">Esporta backup</button><p class="sm dim" style="margin-top:14px">Il ripristino sostituisce tutti i dati attuali, dopo una conferma.</p><button class="btn" data-a="ripr" style="width:100%">Ripristina da backup</button>${haPrec?'<button class="btn" data-a="annRip" style="width:100%;margin-top:8px">Annulla ultimo ripristino</button>':""}`}</div>
+  <h2>Demo</h2><div class="card"><p class="sm dim" style="margin-top:0">Mostra l'app con dati inventati, separati dai tuoi. Quando esci spariscono.</p><button class="btn" data-a="${demo()?"esciDemo":"demo"}" style="width:100%">${demo()?"Esci dalla demo":"Apri la demo"}</button></div>
+  <h2>Stato dell'app</h2><div class="card sm"><p style="margin-top:0">Salvataggio sul dispositivo: <b>${ANTEPRIMA?"no, è un'anteprima":db?"attivo":"non disponibile"}</b></p><p>Protezione dalla pulizia automatica: <b>${persist?"attiva":"non concessa dal browser"}</b></p><p>Uso offline: <b>${offOk?"pronto":"non ancora pronto"}</b></p><p class="dim">I dati restano in questo browser. Non ci sono account, sincronizzazione o invio di dati. Versione 1.1</p>${instE?'<button class="btn pri" data-a="installa" style="width:100%">Installa sul telefono</button>':matchMedia("(display-mode:standalone)").matches?"<p>App installata.</p>":""}</div>`];
+};
+SCHEDE.forEach(a=>V["area-"+a]=()=>vArea(a));
+let haPrec=false,ultima="",rotta="home";
+function bars(){$("#bars").innerHTML=(demo()?`<div class="demo"><span>DEMO: dati inventati</span><button class="btn" data-a="esciDemo">Esci dalla demo</button></div>`:"")+(ANTEPRIMA&&!demo()?'<div class="warn">Anteprima: qui i dati non vengono salvati. Non inserire la tua agenda vera.</div>':"")+(errSalva?`<div class="warn" role="alert">${esc(errSalva)}</div>`:"")}
+function render(){
+  const r=ANTEPRIMA?rotta:location.hash.slice(1),k=V[r]?r:"home";
+  const[t,h]=V[k]();const cambio=k!==ultima;
+  $("#top").innerHTML=t;$("#main").innerHTML=h;
+  if(cambio){ultima=k;const m=$("#main");m.classList.remove("go");void m.offsetWidth;m.classList.add("go");scrollTo(0,0)}
+  const on=k.startsWith("area-")?"home":k==="importa"?"altro":k;
+  $("#nav").innerHTML=[["home","Home","home"],["oggi","Oggi","oggi"],["settimana","Settimana","sett"],["percorso","Percorso","road"],["altro","Altro","altro"]].map(([a,b,c])=>`<a href="#${a}" ${a===on?'aria-current="page"':""}>${ic(c)}${b}</a>`).join("");
+  bars();appenaConf=false;
+}
+const arrivo=()=>{if($("#dlg").open)$("#dlg").close();filtro=20;render()};
+addEventListener("hashchange",arrivo);
+/* nell'anteprima isolata i collegamenti # non funzionano: la schermata si tiene in memoria */
+function vai(h){if(ANTEPRIMA){rotta=h;arrivo()}else location.hash=h}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&ANTEPRIMA){e.preventDefault();vai(a.getAttribute("href").slice(1))}});
+
+/* ---------- finestre ---------- */
+function foglio(h,ok){
+  const d=$("#dlg");d.innerHTML=`<form novalidate>${h}</form>`;
+  d.querySelector("form").onsubmit=e=>{e.preventDefault();if(!ok)return;const f=Object.fromEntries(new FormData(e.target));for(const k in f)if(typeof f[k]==="string")f[k]=f[k].trim();const er=ok(f);if(er){let b=d.querySelector(".err");if(b)b.textContent=er}else if(er!==null)d.close()};
+  if(!d.open)d.showModal();d.scrollTop=0;
+}
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+const fine=(ok,extra="")=>`<div class="err" role="alert"></div><div class="row"><button class="btn pri">${ok}</button>${extra}<button type="button" class="btn" data-a="chiudi">Annulla</button></div>`;
+const campo=(n,l,v="",t="text",x="")=>`<label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" value="${esc(v)}" autocomplete="off" ${x}>`;
+const scelta=(n,l,o,v)=>`<label for="f-${n}">${l}</label><select id="f-${n}" name="${n}">${o.map(([a,b])=>`<option value="${esc(a)}" ${a===v?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
+const areeO=l=>l.map(a=>[a,AREE[a]]);
+function periodo(n,l,v,min=2026){const a=v?v.slice(0,4):"",m=v&&v.length>4?v.slice(5):"";const an=[];for(let y=min;y<=2036;y++)an.push([String(y),String(y)]);if(a&&!an.some(x=>x[0]===a))an.unshift([a,a]);return`<div class="two"><div>${scelta(n+"M",l,[["","solo anno"],...MESI.map((x,i)=>[p2(i+1),x])],m)}</div><div>${scelta(n+"A","Anno",[["","nessuna data"],...an],a)}</div></div>`}
+const leggiP=(f,n)=>f[n+"A"]?f[n+"A"]+(f[n+"M"]?"-"+f[n+"M"]:""):"";
+const minuti=s=>{if(s==="")return null;const n=Number(s);return Number.isInteger(n)&&n>0&&n<=1440?n:NaN};
+
+function formAtt(a,nuovo){
+  foglio(`<h3>${nuovo?"Nuova voce":"Modifica"}</h3>${campo("title","Titolo",a.title)}${scelta("kind","Tipo",[["indicativo","Attività, orario indicativo"],["fisso","Impegno, orario fisso"],["turno","Turno di lavoro, orario fisso"]],a.kind)}${campo("date","Giorno",a.date,"date")}<div class="two"><div>${campo("start","Dalle",a.start,"time")}</div><div>${campo("end","Alle",a.end,"time")}</div></div>${scelta("area","Area",areeO(["altro",...SCHEDE]),a.area==="lavoro"?"altro":a.area)}<label class="ck"><input type="checkbox" name="optional" ${a.optional?"checked":""}>Facoltativa</label>${fine("Salva")}`,f=>{
+    if(!f.title)return"Scrivi un titolo.";if(!isDate(f.date))return"Scegli un giorno.";if(f.end&&!f.start)return"Inserisci anche l'orario di inizio.";
+    const n={title:f.title,kind:f.kind,date:f.date,start:f.start,end:f.end,area:nuovo&&f.area==="altro"&&f.kind!=="turno"?areaDa(f.title):f.area,optional:!!f.optional};
+    if(!nuovo&&a.status&&n.kind==="turno")return"Prima togli lo stato: i turni non si segnano.";
+    if(!nuovo&&a.status==="spostata"&&n.date!==a.date)return"Prima togli lo stato: questa voce è già stata spostata.";
+    cambia(nuovo?"Voce aggiunta":"Voce modificata",s=>{if(nuovo)s.acts.push(nuova(n));else Object.assign(s.acts.find(x=>x.id===a.id),n,{edited:true})});
+  });
+}
+function segnaFatta(a){
+  if(a.area!=="tedesco")return cambia(`${a.title}: fatta`,()=>{const x=act(a.id);x.status="fatta";x.minutes=null});
+  foglio(`<h3>Quanto hai studiato davvero?</h3><p class="sm dim">${a.start?`L'orario indicativo era ${orario(a)}. Scrivi il tempo reale, anche se diverso.`:"Scrivi il tempo reale."}</p>${campo("min","Minuti",a.minutes??"","number",'inputmode="numeric" min="1" max="1440"')}<p class="xs dim">Se lo lasci vuoto, l'attività risulta svolta ma non aggiunge tempo.</p>${fine("Segna come fatta")}`,f=>{const m=minuti(f.min);if(Number.isNaN(m))return"Scrivi un numero di minuti tra 1 e 1440.";cambia(`${a.title}: fatta`,()=>{const x=act(a.id);x.status="fatta";x.minutes=m})});
+}
+function formSposta(a){
+  foglio(`<h3>Sposta ${esc(a.title)}</h3>${campo("date","Nuovo giorno",addD(a.date<today()?today():a.date,1),"date")}<div class="two"><div>${campo("start","Circa dalle",a.start,"time")}</div><div>${campo("end","Alle",a.end,"time")}</div></div><p class="xs dim">Puoi cambiare o svuotare l'orario.</p>${fine("Sposta")}`,f=>{
+    if(!isDate(f.date))return"Scegli un giorno.";if(f.date===a.date)return"È lo stesso giorno. Per cambiare solo l'orario usa Modifica.";if(f.end&&!f.start)return"Inserisci anche l'orario di inizio.";
+    cambia("Spostata a "+shortD(f.date),s=>{const x=act(a.id),n=nuova({date:f.date,kind:x.kind,start:f.start,end:f.end,title:x.title,area:x.area,optional:x.optional,src:"spostata",movedFrom:x.id});s.acts.push(n);x.status="spostata";x.minutes=null;x.movedTo=n.id})});
+}
+function formGoal(g,nuovo){
+  foglio(`<h3>${nuovo?"Nuovo traguardo":"Modifica traguardo"}</h3>${campo("title","Risultato da raggiungere",g.title)}${scelta("area","Area",areeO([...SCHEDE,"lavoro","altro"]),g.area)}${periodo("w","Periodo indicativo",g.when)}${periodo("d","Non attivo prima di",g.from)}<p class="xs dim">Facoltativo. I traguardi di «Nuovo lavoro» restano comunque chiusi fino a luglio 2029, salvo un'altra data dal 2029 in poi.</p><label for="f-note">Nota facoltativa, senza dati riservati</label><textarea id="f-note" name="note" style="min-height:80px;font:inherit">${esc(g.note)}</textarea>${fine("Salva")}`,f=>{
+    if(!f.title)return"Scrivi il risultato.";if((f.wM&&!f.wA)||(f.dM&&!f.dA))return"Scegli anche l'anno.";
+    const n={title:f.title,area:f.area,when:leggiP(f,"w"),from:leggiP(f,"d"),note:f.note};
+    if(n.area==="lavoro"&&n.from&&n.from<"2029")return"Per «Nuovo lavoro» scegli una data dal 2029 in poi.";
+    if(n.area==="lavoro"&&!n.from)n.from="2029-07";
+    cambia(nuovo?"Traguardo aggiunto alla strada":"Traguardo modificato",s=>{if(nuovo)s.goals.push({id:uid(),status:"attivo",doneOn:null,...n});else Object.assign(goal(g.id),n)})});
+}
+function formConf(g){
+  foglio(`<h3>Hai raggiunto questo risultato?</h3><p>${esc(g.title)}</p>${campo("d","Data del risultato",g.doneOn||today(),"date",`max="${today()}"`)}${fine("Conferma risultato")}`,f=>{if(!isDate(f.d)||f.d>today())return"Scegli una data non futura.";appenaConf=g.status!=="raggiunto";cambia("Risultato confermato",()=>{const x=goal(g.id);x.status="raggiunto";x.doneOn=f.d})});
+}
+
+/* ---------- importazione ---------- */
+function ora(s){const m=s.match(/^(\d{1,2})(?:[:.](\d\d))?$/);if(!m)return null;let h=+m[1];if(h===24&&!+(m[2]||0))h=0;const t=p2(h)+":"+(m[2]||"00");return isTime(t)?t:null}
+function leggi(txt){
+  const items=[],goals=[],err=[],mesi=new Set();let prog="",mode="",mese="",rip=0,prova="";const tappe=[];const visti=new Set();
+  if(txt.length>5e5)return{items,goals,err:[{n:1,l:"",m:"Il testo è troppo lungo"}],mesi,prog,rip,prova,tappe};
+  txt.split(/\r?\n/).forEach((raw,i)=>{
+    const l=raw.replace(/^[\s*•-]+(?=\d|turno|fisso|indic)/i,"").trim(),no=m=>err.push({n:i+1,l:raw.trim().slice(0,90),m});
+    if(!l||l.startsWith("```")||l.startsWith("#"))return;
+    const h=l.match(/^\**agenda\s+(\d{4})-(\d{1,2})\**:?$/i);
+    if(h){mode="agenda";mese=h[1]+"-"+p2(h[2]);if(+h[2]<1||+h[2]>12){mode="";return no("Mese non valido")}mesi.add(mese);return}
+    if(/^\**traguardi\**:?$/i.test(l)){mode="traguardi";return}
+    const c=l.replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+    if(mode==="agenda"){
+      const g=c[0].match(/^(\d{1,2})$/);if(!g)return no("Manca il giorno all'inizio");
+      const date=mese+"-"+p2(g[1]);if(!isDate(date))return no("Questo giorno non esiste nel mese");
+      const kind=norm(c[1]||"");if(!["turno","fisso","indicativo"].includes(kind))return no("Il tipo deve essere turno, fisso o indicativo");
+      let r=c.slice(2),start="",end="";
+      if(r[0]&&/^(circa|ca\.?|~)?\s*\d{1,2}([:.]\d\d)?(\s*[-–—]\s*\d{1,2}([:.]\d\d)?)?$/i.test(r[0])){const q=r.shift().replace(/^(circa|ca\.?|~)\s*/i,"").split(/\s*[-–—]\s*/);start=ora(q[0]);end=q[1]?ora(q[1]):"";if(start===null||end===null)return no("Orario non valido")}
+      const title=r.shift();if(!title)return no("Manca il titolo");if(title.length>200)return no("Il titolo è troppo lungo");
+      if(/^[\d:.\s–—-]+$/.test(title))return no("Orario non riconosciuto");
+      let area=kind==="turno"?"altro":areaDa(title),optional=false;
+      for(const x of r){const k=norm(x).replace(/^area\s*:?\s*/,"");if(!k)continue;if(/^facoltativ[ao]$/.test(k))optional=true;else if(SCHEDE.includes(k)||k==="altro")area=k;else return no("Non riconosco «"+x.slice(0,40)+"»")}
+      const it={date,kind,start,end,title,area,optional},k=[date,kind,start,end,norm(title)].join("|");if(visti.has(k)){rip++;return}visti.add(k);items.push(it);
+    }else if(mode==="traguardi"){
+      const a=norm(c[0]);if(a==="progetto"){if(!c[1])return no("Manca il nome del progetto");prog=c[1].slice(0,200);return}
+      if(a==="prova"||a==="tappa"){if(!c[1])return no("Manca il testo");if(a==="prova")prova=c[1].slice(0,200);else tappe.push(c[1].slice(0,200));return}
+      if(!AREE[a])return no("Area non riconosciuta");
+      let w=c[1]||"";if(/^(senza data|-|)$/i.test(w))w="";else if(!isWhen(w))return no("Il periodo deve essere AAAA-MM, AAAA o «senza data»");
+      if(!c[2])return no("Manca il traguardo");let from="",note="";
+      for(const x of c.slice(3)){const m=x.match(/^dal\s+(\S+)$/i);if(m){if(!isWhen(m[1]))return no("Data «dal» non valida");from=m[1]}else note+=(note?" · ":"")+x}
+      goals.push({area:a,when:w,title:c[2].slice(0,300),from,note:note.slice(0,1500)});
+    }else no("Prima serve una riga AGENDA AAAA-MM oppure TRAGUARDI");
+  });
+  return{items,goals,err,mesi,prog,rip,prova,tappe};
+}
+/* confronta con l'agenda: ciò che è stato segnato, modificato, spostato o eliminato non si tocca */
+function piano(L){
+  const pool=S().acts.filter(a=>a.src!=="registro"),used=new Set(),R={add:[],upd:[],same:0,keep:[],gone:[]};
+  const eq=(a,b)=>a.date===b.date&&a.kind===b.kind&&a.start===b.start&&a.end===b.end&&norm(a.title)===norm(b.title);
+  const sg=o=>o.date+"|"+(o.kind==="turno"?"#turno":norm(o.title));
+  const tocc=a=>a.status||a.edited||a.deleted||a.src==="spostata"||a.src==="manuale";
+  const find=(it,t)=>pool.find(a=>!used.has(a.id)&&t(a,it));
+  let rest=L.items;
+  const giro=(t,f)=>{rest=rest.filter(it=>{const a=find(it,t);if(!a)return true;used.add(a.id);f(a,it);return false})};
+  const pari=(a,it)=>{if(!tocc(a)&&(a.area!==it.area||a.optional!==it.optional))R.upd.push([a.id,it]);else R.same++};
+  giro((a,it)=>a.orig&&eq(a.orig,it),pari);
+  giro((a,it)=>!a.deleted&&eq(a,it),pari);
+  giro((a,it)=>a.orig?sg(a.orig)===sg(it):!a.deleted&&sg(a)===sg(it),(a,it)=>tocc(a)?R.keep.push([a,it]):R.upd.push([a.id,it]));
+  giro((a,it)=>!a.deleted&&sg(a)===sg(it),(a,it)=>tocc(a)?R.keep.push([a,it]):R.upd.push([a.id,it]));
+  R.add=rest;
+  R.gone=pool.filter(a=>a.src==="import"&&!used.has(a.id)&&!tocc(a)&&a.date>=today()&&L.mesi.has(a.date.slice(0,7)));
+  const gk=g=>g.area+"|"+norm(g.title),ha=new Set(S().goals.map(gk));
+  R.gAdd=L.goals.filter(g=>!ha.has(gk(g))&&ha.add(gk(g)));R.gSame=L.goals.length-R.gAdd.length;
+  R.prog=L.prog&&!S().progetto?L.prog:"";R.prova=L.prova&&!S().prova?L.prova:"";const ht=new Set(S().tappe.map(t=>norm(t.text)));R.tappe=L.tappe.filter(t=>!ht.has(norm(t))&&ht.add(norm(t)));
+  return R;
+}
+let impL=null;
+function anteprima(){
+  testoImp=$("#imp").value;const el=$("#impRis");impL=null;
+  if(!testoImp.trim()){el.innerHTML='<p class="err">Incolla prima il testo.</p>';return}
+  const L=leggi(testoImp),q=piano(L);impL=L;
+  const pl=(n,a,b)=>`${n} ${n===1?a:b}`,r=[];
+  if(L.items.length){r.push(`<b>${pl(q.add.length,"voce nuova","voci nuove")}</b>`);if(q.upd.length)r.push(pl(q.upd.length,"voce aggiornata","voci aggiornate"));if(q.same)r.push(pl(q.same,"già presente","già presenti"));if(L.rip)r.push(pl(L.rip,"riga ripetuta, ignorata","righe ripetute, ignorate"));if(q.keep.length)r.push(pl(q.keep.length,"voce che hai già toccato, lasciata com'è","voci che hai già toccato, lasciate come sono"))}
+  if(L.goals.length){r.push(`<b>${pl(q.gAdd.length,"traguardo da valutare","traguardi da valutare")}</b>, non attivi`);if(q.gSame)r.push(pl(q.gSame,"traguardo già presente","traguardi già presenti"))}
+  if(L.prog)r.push(q.prog?`Progetto digitale: ${esc(q.prog)}`:"Progetto digitale già impostato, non cambia");
+  if(L.prova)r.push(q.prova?`Prossima prova DFA: ${esc(q.prova)}`:"Prossima prova già impostata, non cambia");if(L.tappe.length)r.push(q.tappe.length?"Tappe del progetto: "+q.tappe.map(esc).join("; "):"Tappe del progetto già presenti");
+  const fa=q.tappe.length+(q.prova?1:0)+q.add.length+q.upd.length+q.gAdd.length+q.gone.length+(q.prog?1:0);
+  el.innerHTML=`<div class="card" style="margin-top:12px"><h3>Anteprima</h3>${r.map(x=>`<p class="sm">${x}</p>`).join("")||'<p class="sm">Nessuna voce riconosciuta.</p>'}
+  ${L.err.length?`<div style="margin-top:10px;color:#ffaba0" class="sm"><b>${pl(L.err.length,"riga non riconosciuta","righe non riconosciute")}, non sarà importata</b>${L.err.slice(0,15).map(e=>`<p class="xs">Riga ${e.n}: ${esc(e.m)}<br><span class="dim">${esc(e.l)}</span></p>`).join("")}${L.err.length>15?`<p class="xs">e altre ${L.err.length-15}</p>`:""}</div>`.replace("righe non riconosciute, non sarà importata","righe non riconosciute, non saranno importate"):""}
+  ${L.items.length?`<details><summary>Vedi le voci lette</summary>${L.items.map(a=>`<div class="ln"><span class="dim">${shortD(a.date)}</span><span>${a.start?esc(orarioC(a))+" · ":""}${esc(a.title)} <span class="xs dim">${a.kind}${a.optional?", facoltativa":""}${a.area!=="altro"?", "+AREE[a.area]:""}</span></span></div>`).join("")}</details>`:""}
+  ${L.goals.length?`<details><summary>Vedi i traguardi letti</summary>${L.goals.map(g=>`<p class="sm">${dot(g.area)}${esc(g.title)} <span class="dim">· ${whenT(g.when)}</span></p>`).join("")}</details>`:""}
+  ${q.gone.length?`<label class="ck"><input type="checkbox" id="impVia"><span>Togli anche ${pl(q.gone.length,"voce importata prima, da oggi in poi, che non c'è","voci importate prima, da oggi in poi, che non ci sono")} più nel nuovo testo</span></label>`:""}
+  ${fa?'<button class="btn pri" data-a="impOk" style="width:100%;margin-top:10px">Aggiungi</button>':'<p class="sm dim">Non c\'è nulla da aggiungere.</p>'}</div>`;
+  el.scrollIntoView({block:"start",behavior:"auto"});
+}
+function applica(){
+  if(!impL)return;const q=piano(impL),via=!!$("#impVia")?.checked,L=impL;impL=null;testoImp="";
+  const o=it=>({date:it.date,kind:it.kind,title:it.title,start:it.start,end:it.end});
+  const n=q.add.length+q.gAdd.length;
+  if(!(q.add.length||q.upd.length||q.gAdd.length||q.prog||q.prova||q.tappe.length||(via&&q.gone.length))){render();return toast("Nessuna modifica")}
+  cambia(n?`Importate ${n} voci`.replace("Importate 1 voci","Importata 1 voce"):"Importazione completata",s=>{
+    for(const it of q.add)s.acts.push(nuova({...it,src:"import",orig:o(it)}));
+    for(const[id,it]of q.upd)Object.assign(act(id),it,{orig:o(it)});
+    if(via){const g=new Set(q.gone.map(a=>a.id));s.acts=s.acts.filter(a=>!g.has(a.id))}
+    for(const g of q.gAdd)s.goals.push({id:uid(),status:"proposta",doneOn:null,...g,from:g.area==="lavoro"&&(!g.from||g.from<"2029")?"2029-07":g.from});
+    if(q.prog)s.progetto=q.prog;if(q.prova)s.prova={title:q.prova,date:""};for(const t of q.tappe)s.tappe.push({id:uid(),text:t,done:false});
+  });
+  if(L.goals.length)vai("percorso");else if(L.items.length){giorno=L.items[0].date.slice(0,7)===meseOra()?null:L.items[0].date;vai("oggi")}
+}
+
+/* ---------- backup ---------- */
+function esporta(){
+  const quando=new Date().toISOString(),dati={...R,backup:quando};
+  const b=new Blob([JSON.stringify({app:APP,esportato:quando,dati},null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a"),n=new Date();
+  a.href=u;a.download=`percorso-backup-${iso(n)}-${p2(n.getHours())}${p2(n.getMinutes())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+  R.backup=quando;salva();if(ultima==="altro")render();toast("Backup esportato: controlla che sia nei Download");
+}
+const conta=d=>`${d.acts.filter(a=>!a.deleted).length} voci in agenda<br>${d.acts.filter(a=>!a.deleted&&a.status==="fatta").length} attività svolte<br>${d.goals.length} traguardi, ${d.goals.filter(g=>g.status==="raggiunto").length} confermati<br>${d.tests.length} test`;
+function file(acc,fn){const i=document.createElement("input");i.type="file";i.accept=acc;i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>2e7)return toast("Il file è troppo grande");try{fn(await f.text(),f.name)}catch{toast("Non riesco a leggere il file")}};i.click()}
+function chiediRipr(t){
+  let d,q;try{const j=JSON.parse(t);if(j.app!==APP)throw Error("non è un backup di questa app");q=j.esportato;d=pulisci(j.dati)}catch(e){return foglio(`<h3>Non posso ripristinare questo file</h3><p>${esc(e instanceof SyntaxError?"Il file è danneggiato o non è un backup.":cap(e.message)+".")}</p><p class="dim sm">I tuoi dati non sono cambiati.</p><div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)}
+  const dq=new Date(q);
+  foglio(`<h3>Sostituire tutti i dati?</h3><p class="sm">Il backup${isNaN(dq)?"":" del "+esc(dq.toLocaleString("it-IT",{dateStyle:"long",timeStyle:"short"}))} prenderà il posto di tutto ciò che c'è ora nell'app. I dati non vengono uniti.</p><div class="two sm" style="margin:12px 0"><div><b>Ora nell'app</b><br><span class="dim">${conta(R)}</span></div><div><b>Nel backup</b><br><span class="dim">${conta(d)}</span></div></div><button type="button" class="btn" data-a="espo" style="width:100%">Prima esporta i dati attuali</button><div class="err" role="alert"></div><div class="row"><button class="btn bad">Sostituisci i dati</button><button type="button" class="btn" data-a="chiudi">Annulla</button></div>`,()=>{
+    const pre=structuredClone(R);R=d;$("#dlg").close();
+    if(ANTEPRIMA){precMem=pre;haPrec=true;render();return null}
+    salva({precedente:pre}).then(ok=>{if(ok){haPrec=true;render();toast("Backup ripristinato")}else{R=pre;render();toast("Ripristino non riuscito: i dati di prima sono ancora qui")}});return null});
+}
+let precMem=null;
+
+/* ---------- demo ---------- */
+function creaDemo(){
+  const s=vuoto(),t=today(),l=monday(t),A=(o,g)=>s.acts.push(nuova({date:addD(l,g),...o}));
+  const tu=[["Mattina","06:00","14:00"],["Mattina","06:00","14:00"],["Riposo","",""],["Pomeriggio","14:00","22:00"],["Pomeriggio","14:00","22:00"],["Notte","22:00","06:00"],["Riposo","",""]];
+  for(let w=-1;w<2;w++)tu.forEach((x,i)=>{const g=w*7+i,ps=addD(l,g)<t,m=i<2;A({kind:"turno",title:x[0],start:x[1],end:x[2]},g);
+    if(i%2===0)A({title:"Palestra",area:"palestra",start:m?"16:00":"09:00",end:m?"17:00":"10:00",status:ps?(i===4?"saltata":"fatta"):null},g);
+    if(i!==5)A({title:"Studio tedesco",area:"tedesco",start:m?"17:30":"10:30",end:m?"18:15":"11:15",status:ps&&i!==2?"fatta":null,minutes:ps&&i!==2?[40,30,0,55,25,0,60][i]:null},g);
+    if(i===2)A({kind:"fisso",title:"Lezione DFA",area:"dfa",start:"13:00",end:"16:00"},g);
+    if(i===6)A({title:"Svago",start:"18:00",end:"20:00",optional:true},g)});
+  const y=+t.slice(0,4),G=(area,title,when,status="attivo",x={})=>s.goals.push({id:uid(),area,title,when,from:"",note:"",status,doneOn:null,...x});
+  G("tedesco","Esempio: valutazione iniziale",`${y}`,"raggiunto",{doneOn:addD(t,-10)});G("digitale","Esempio: prima dashboard completata",`${y+1}-06`);G("dfa","Esempio: primo livello concluso",`${y+1}-12`);G("tedesco","Esempio: esame superato",`${y+2}-03`);G("dfa","Esempio: esame finale superato",`${y+2}-12`);G("lavoro","Esempio: prima candidatura","2029-07","attivo",{from:"2029-07"});
+  s.tests=[{id:uid(),date:addD(t,-10),name:"Test d'esempio",result:"68/100",note:""}];s.prova={title:"Prova d'esempio",date:addD(t,24)};s.progetto="Dashboard d'esempio";s.tappe=[["Preparare dati fittizi",true],["Creare il primo grafico",false],["Rivedere il layout",false]].map(([text,done])=>({id:uid(),text,done}));
+  return s;
+}
+
+/* ---------- azioni ---------- */
+const X={
+  chiudi(){$("#dlg").close()},
+  demo(){$("#toast").hidden=true;D=creaDemo();giorno=null;sett=0;vai("home");render();scrollTo(0,0)},
+  esciDemo(){$("#toast").hidden=true;D=null;impL=null;testoImp="";giorno=null;sett=0;vai("home");render()},
+  giorno(b){giorno=addD(giorno||today(),+b.n);if(giorno===today())giorno=null;render()},
+  vaiOggi(){giorno=null;render()},vaiGiorno(b){giorno=b.d===today()?null:b.d;vai("oggi")},
+  scegliGiorno(){foglio(`<h3>Vai a un giorno</h3>${campo("d","Giorno",giorno||today(),"date")}${fine("Vai")}`,f=>{if(!isDate(f.d))return"Scegli un giorno.";giorno=f.d===today()?null:f.d;render()})},
+  sett(b){sett+=+b.n;render()},sett0(){sett=0;render()},altreSto(){filtro+=30;render()},
+  aggiungi(b){formAtt(nuova({date:b.d}),true)},
+  apri(b){const a=act(b.id);if(!a)return;const seg=a.kind!=="turno",reg=a.src==="registro";
+    foglio(`<h3>${esc(a.title)}</h3><p class="sm dim">${longD(a.date)}${orarioC(a)&&!reg?" · "+esc(orarioC(a)):""}${statoT(a)?"<br>"+esc(statoT(a)):""}</p>${seg&&!reg?`<div class="row">${a.status!=="spostata"?`<button type="button" class="btn ${a.status?"":"pri"}" data-a="fatta" data-id="${a.id}">${a.status==="fatta"?(a.area==="tedesco"?"Correggi durata":"Fatta ✓"):"Fatta"}</button>${a.status!=="saltata"?`<button type="button" class="btn" data-a="saltata" data-id="${a.id}">Saltata</button>`:""}<button type="button" class="btn" data-a="sposta" data-id="${a.id}">Sposta</button>`:""}</div>${a.status?`<div class="row"><button type="button" class="btn" data-a="togli" data-id="${a.id}">${a.status==="spostata"?"Annulla lo spostamento":"Togli lo stato"}</button></div>`:""}`:""}<div class="row">${reg?`<button type="button" class="btn" data-a="modReg" data-id="${a.id}">Modifica</button>`:`<button type="button" class="btn" data-a="modifica" data-id="${a.id}">Modifica</button>`}<button type="button" class="btn bad" data-a="elimina" data-id="${a.id}">Elimina</button></div><div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)},
+  fatta(b){const a=act(b.id);if(a.area!=="tedesco"){$("#dlg").open&&$("#dlg").close();if(a.status==="fatta")return}segnaFatta(a)},
+  saltata(b){$("#dlg").open&&$("#dlg").close();const a=act(b.id);cambia(`${a.title}: saltata`,()=>{const x=act(b.id);x.status="saltata";x.minutes=null})},
+  sposta(b){formSposta(act(b.id))},
+  togli(b){const a=act(b.id);if(a.status==="spostata"){const c=act(a.movedTo);if(c&&!c.deleted&&c.status)return foglio(`<h3>Prima correggi la copia</h3><p>La voce spostata a ${shortD(c.date)} è già segnata come ${ST[c.status].toLowerCase()}. Togli prima il suo stato.</p><div class="row"><button type="button" class="btn pri" data-a="apri" data-id="${c.id}">Apri quella voce</button><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)}
+    $("#dlg").close();cambia("Registrazione annullata",s=>{const x=act(b.id);if(x.status==="spostata"){s.acts=s.acts.filter(y=>y.id!==x.movedTo);x.movedTo=null}x.status=null;x.minutes=null})},
+  modifica(b){formAtt(act(b.id))},
+  elimina(b){$("#dlg").close();cambia("Voce eliminata",s=>{const x=act(b.id);if(x.src==="import")x.deleted=true;else s.acts=s.acts.filter(y=>y.id!==x.id)})},
+  registra(b){formReg(nuova({area:b.ar,src:"registro",status:"fatta",title:{tedesco:"Studio tedesco",palestra:"Palestra",dfa:"DFA",digitale:"Competenze digitali"}[b.ar]}),true)},
+  modReg(b){formReg(act(b.id))},
+  test(b){const t=S().tests.find(x=>x.id===b.id)||{date:today(),name:"",result:"",note:""};foglio(`<h3>${b.id?"Modifica test":"Nuovo test"}</h3>${campo("name","Test",t.name)}${campo("result","Risultato, come riportato",t.result)}${campo("date","Data",t.date,"date")}${campo("note","Nota",t.note)}${fine("Salva",b.id?`<button type="button" class="btn bad" data-a="testVia" data-id="${t.id}">Elimina</button>`:"")}`,f=>{if(!f.name||!f.result)return"Scrivi il nome del test e il risultato.";if(!isDate(f.date))return"Scegli una data.";cambia("Test salvato",s=>{if(b.id)Object.assign(s.tests.find(x=>x.id===b.id),f);else s.tests.push({id:uid(),...f})})})},
+  testVia(b){$("#dlg").close();cambia("Test eliminato",s=>{s.tests=s.tests.filter(x=>x.id!==b.id)})},
+  prova(){const p=S().prova||{title:"",date:""};foglio(`<h3>Prossima prova DFA</h3>${campo("title","Prova",p.title)}${campo("date","Data, se la conosci",p.date,"date")}<p class="xs dim">Per toglierla, svuota il nome.</p>${fine("Salva")}`,f=>{cambia("Prova aggiornata",s=>{s.prova=f.title?{title:f.title,date:isDate(f.date)?f.date:""}:null})})},
+  progetto(){foglio(`<h3>Progetto attuale</h3>${campo("p","Nome del progetto",S().progetto)}${fine("Salva")}`,f=>{cambia("Progetto aggiornato",s=>{s.progetto=f.p})})},
+  tappa(b){const t=S().tappe.find(x=>x.id===b.id);foglio(`<h3>${t?"Modifica tappa":"Nuova tappa"}</h3>${campo("t","Tappa",t?.text)}${fine("Salva",t?`<button type="button" class="btn bad" data-a="tappaVia" data-id="${t.id}">Elimina</button>`:"")}`,f=>{if(!f.t)return"Scrivi la tappa.";cambia("Tappa salvata",s=>{if(t)s.tappe.find(x=>x.id===t.id).text=f.t;else s.tappe.push({id:uid(),text:f.t,done:false})})})},
+  tappaVia(b){$("#dlg").close();cambia("Tappa eliminata",s=>{s.tappe=s.tappe.filter(x=>x.id!==b.id)})},
+  tappaOk(b){const t=S().tappe.find(x=>x.id===b.id);cambia(t.done?"Tappa riaperta":"Tappa completata",s=>{const x=s.tappe.find(y=>y.id===b.id);x.done=!x.done})},
+  obPal(){foglio(`<h3>Obiettivo settimanale</h3>${campo("n","Sessioni a settimana",S().palestraSett??"","number",'inputmode="numeric" min="1" max="14"')}<p class="xs dim">Lascia vuoto per non avere un obiettivo.</p>${fine("Salva")}`,f=>{const n=f.n===""?null:Number(f.n);if(n!==null&&!(Number.isInteger(n)&&n>0&&n<15))return"Scrivi un numero tra 1 e 14, o lascia vuoto.";cambia("Obiettivo aggiornato",s=>{s.palestraSett=n})})},
+  gNuovo(b){formGoal({title:"",area:b.ar||"tedesco",when:"",from:"",note:""},true)},gMod(b){formGoal(goal(b.id))},
+  gAttiva(b){cambia("Traguardo attivato",()=>{goal(b.id).status="attivo"})},
+  gTutti(){cambia("Traguardi attivati",s=>{s.goals.forEach(g=>{if(g.status==="proposta")g.status="attivo"})})},
+  gElim(b){$("#dlg").open&&$("#dlg").close();cambia("Traguardo eliminato",s=>{s.goals=s.goals.filter(x=>x.id!==b.id)})},
+  gApri(b){const g=goal(b.id),bl=bloccato(g),f=g.status==="raggiunto";foglio(`<span class="sm dim">${dot(g.area)}${AREE[g.area]} · ${whenT(g.when)}</span><h3 style="margin-top:4px">${esc(g.title)}</h3>${g.note?`<p class="sm">${esc(g.note)}</p>`:""}${f?`<p class="sm" style="color:var(--gold)">Confermato il ${fullD(g.doneOn||today())}</p><div class="row"><button type="button" class="btn" data-a="gConf" data-id="${g.id}">Correggi la data</button><button type="button" class="btn" data-a="gAnn" data-id="${g.id}">Annulla la conferma</button></div>`:bl?`<p class="sm dim">${ic("lock")} Potrai confermarlo da ${whenT(daQuando(g))}.</p>`:`<div class="row"><button type="button" class="btn pri" data-a="gConf" data-id="${g.id}">Conferma risultato</button></div>`}<div class="row"><button type="button" class="btn" data-a="gMod" data-id="${g.id}">Modifica</button><button type="button" class="btn bad" data-a="gElim" data-id="${g.id}">Elimina</button></div><div class="row"><button type="button" class="btn" data-a="chiudi">Chiudi</button></div>`)},
+  gConf(b){const g=goal(b.id);if(!bloccato(g))formConf(g)},
+  gAnn(b){$("#dlg").close();cambia("Conferma annullata",()=>{const g=goal(b.id);g.status="attivo";g.doneOn=null})},
+  impVedi:anteprima,impOk:applica,
+  impFile(){file(".txt,text/plain",t=>{testoImp=t;if($("#imp")){$("#imp").value=t;anteprima()}})},
+  async copiaR(){try{await navigator.clipboard.writeText(RICH);toast("Richiesta copiata")}catch{toast("Copia non riuscita: seleziona il testo a mano")}},
+  espo:esporta,ripr(){file(".json,application/json",chiediRipr)},
+  async annRip(){let p=null;try{p=ANTEPRIMA?precMem:await dbGet("precedente")}catch{}if(!p)return toast("Non c'è un ripristino da annullare");foglio(`<h3>Tornare ai dati di prima del ripristino?</h3><p class="sm">Le modifiche fatte dopo il ripristino andranno perse.</p><div class="two sm" style="margin:12px 0"><div><b>Ora nell'app</b><br><span class="dim">${conta(R)}</span></div><div><b>Prima</b><br><span class="dim">${conta(p)}</span></div></div><div class="row"><button class="btn bad">Torna ai dati di prima</button><button type="button" class="btn" data-a="chiudi">Annulla</button></div>`,()=>{const ora=R;try{R=pulisci(p)}catch{toast("I dati precedenti non sono leggibili");return}salva({precedente:null}).then(ok=>{if(!ok)R=ora;else{haPrec=false;precMem=null}render();toast(ok?"Dati precedenti recuperati":"Operazione non riuscita")})})},
+  async installa(){const e=instE;instE=null;await e.prompt();render()},
+  aggiorna(){attesa?.postMessage("aggiorna")}
+};
+function formReg(a,nuovo){
+  const te=a.area==="tedesco";
+  foglio(`<h3>${nuovo?"Registra attività svolta":"Modifica registrazione"}</h3>${campo("title","Attività",a.title)}${campo("date","Giorno",a.date,"date",`max="${today()}"`)}${te?campo("min","Minuti effettivi",a.minutes??"","number",'inputmode="numeric" min="1" max="1440"'):""}<p class="xs dim">Usala per ciò che non era in agenda. Per un'attività in agenda, segnala come fatta da Oggi.</p>${fine("Salva")}`,f=>{
+    if(!f.title)return"Scrivi l'attività.";if(!isDate(f.date)||f.date>today())return"Scegli un giorno non futuro.";const m=te?minuti(f.min):null;if(Number.isNaN(m)||(te&&m==null))return"Scrivi i minuti, tra 1 e 1440.";
+    cambia("Registrazione salvata",s=>{if(nuovo)s.acts.push({...a,title:f.title,date:f.date,minutes:m});else Object.assign(act(a.id),{title:f.title,date:f.date,minutes:m})})});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&X[b.dataset.a]){if(b.tagName==="BUTTON"&&b.type==="submit"&&b.closest("form"))e.preventDefault();X[b.dataset.a](b.dataset)}});
+document.addEventListener("input",e=>{if(e.target.id==="imp"){testoImp=e.target.value;impL=null;$("#impRis").innerHTML=""}});
+
+/* ---------- avvio ---------- */
+let attesa=null,giornoVisto=today();
+async function rileggi(){if(!db||demo())return;try{const d=await dbGet("stato");if(d){R=pulisci(d);$("#toast").hidden=true;if(!$("#dlg").open&&ultima!=="importa")render()}}catch{}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&giornoVisto!==today()){giornoVisto=today();if(!$("#dlg").open&&ultima!=="importa")render()}});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instE=e;if(ultima==="altro")render()});
+addEventListener("appinstalled",()=>{instE=null;if(ultima==="altro")render()});
+(async()=>{
+  if(!ANTEPRIMA){
+    try{db=await openDB();db.onversionchange=()=>db.close();const d=await dbGet("stato");haPrec=!!(await dbGet("precedente"));
+      if(d)try{R=pulisci(d)}catch(e){db=null;errSalva="I dati salvati non sono leggibili ("+e.message+"). Non li ho modificati. Non inserire nulla finché il problema non è risolto."}
+      if(db&&"BroadcastChannel"in window){chan=new BroadcastChannel(APP);chan.onmessage=rileggi}
+    }catch{db=null;errSalva="Questo browser non permette di salvare i dati. Quello che inserisci andrà perso alla chiusura."}
+    try{persist=await navigator.storage?.persisted?.()||await navigator.storage?.persist?.()}catch{}
+  }
+  render();
+  if(!ANTEPRIMA&&"serviceWorker"in navigator)try{
+    const r=await navigator.serviceWorker.register("sw.js"),avv=w=>{attesa=w;toast("È pronta una nuova versione");const t=$("#toast"),b=document.createElement("button");b.textContent="Aggiorna";b.dataset.a="aggiorna";t.append(b);clearTimeout(T)};
+    if(r.waiting&&navigator.serviceWorker.controller)avv(r.waiting);
+    r.addEventListener("updatefound",()=>{const w=r.installing;w?.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)avv(w)})});
+    let c=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(c)location.reload();c=true});
+    await navigator.serviceWorker.ready;offOk=true;if(ultima==="altro")render();
+  }catch{}
+})();
+</script>
+</body>
+</html>
