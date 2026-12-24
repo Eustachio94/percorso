@@ -10,7 +10,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icona-192.png">
 <style>
 @font-face{font-family:Figtree;src:url(font.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Lora;src:url(titoli.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -619,7 +619,7 @@ V.altro=()=>{
   <h2>Home</h2><div class="card">${[["vigilia","La vigilia","la sera, uno sguardo a domani"],["quiete","Il giorno dopo la notte","una Home più calma dopo un turno di notte"],["paesaggio","Paesaggio vivo","stagioni e ore del giorno sulla strada"]].map(([k,t,d])=>`<label class="ck" style="padding:4px 0"><input type="checkbox" data-pref="${k}" ${prefs().atm[k]?"checked":""}><span>${t}<br><span class="xs dim">${d}</span></span></label>`).join("")}<p class="xs dim">Queste scelte restano su questo telefono e non entrano nel backup.</p></div>
   <h2>Messaggi</h2><div class="card"><p class="sm dim" style="margin-top:0">Un breve messaggio quando segni un'attività come svolta. Queste scelte restano su questo telefono e non entrano nel backup.</p><label class="ck"><input type="checkbox" data-pref="attivi" ${prefs().attivi?"checked":""}><b>Mostra i messaggi</b></label>${CAT.map(k=>`<label class="ck" ${prefs().attivi?"":'style="opacity:.5"'}><input type="checkbox" data-pref="${k}" ${prefs().aree[k]?"checked":""} ${prefs().attivi?"":"disabled"}><span>${em(k)}${k==="lavoro"?"Lavoro e turni":NC[k]}</span></label>`).join("")}</div>
   <h2>Demo</h2><div class="card"><p class="sm dim" style="margin-top:0">Mostra l'app con dati inventati, separati dai tuoi. Quando esci spariscono.</p><button class="btn" data-a="${demo()?"esciDemo":"demo"}" style="width:100%">${demo()?"Esci dalla demo":"Apri la demo"}</button></div>
-  <h2>Stato dell'app</h2><div class="card sm"><p style="margin-top:0">Salvataggio sul dispositivo: <b>${ANTEPRIMA?"no, è un'anteprima":db?"attivo":"non disponibile"}</b></p><p>Protezione dalla pulizia automatica: <b>${persist?"attiva":"non concessa dal browser"}</b></p><p>Uso offline: <b>${offOk?"pronto":"non ancora pronto"}</b></p><p class="dim">I dati restano in questo browser. Non ci sono account, sincronizzazione o invio di dati. Versione 1.9</p>${instE?'<button class="btn pri" data-a="installa" style="width:100%">Installa sul telefono</button>':matchMedia("(display-mode:standalone)").matches?"<p>App installata.</p>":""}</div>`];
+  <h2>Stato dell'app</h2><div class="card sm"><p style="margin-top:0">Salvataggio sul dispositivo: <b>${ANTEPRIMA?"no, è un'anteprima":db?"attivo":"non disponibile"}</b></p><p>Protezione dalla pulizia automatica: <b>${persist?"attiva":"non concessa dal browser"}</b></p><p>Uso offline: <b>${offOk?"pronto":"non ancora pronto"}</b></p><p class="dim">I dati restano in questo browser. Non ci sono account, sincronizzazione o invio di dati. Versione 1.9.1</p>${instE?'<button class="btn pri" data-a="installa" style="width:100%">Installa sul telefono</button>':matchMedia("(display-mode:standalone)").matches?"<p>App installata.</p>":""}</div>`];
 };
 SCHEDE.forEach(a=>V["area-"+a]=()=>vArea(a));
 let haPrec=false,ultima="",rotta="home";
